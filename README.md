@@ -2,6 +2,10 @@
 
 What this is: the complete engineering spec for the machine, so Claude Code can model it **exactly** instead of guessing.
 
+## Status
+**Phase 1 ✅ done (2026-12-15) → Phase 2 next.** 0 measurements ⏳ (Saud) · **1 part models ✅** · **2 frame + motion ← next** · 3 toolhead · 4 bridge/electronics/covers · 5 digital twin · 6 print prep · 7 real build · 8 vision + smart pen · 9 handwriting engine.
+Details: `STATUS.md` (session log) and `docs/10_roadmap.md` (what each phase must prove).
+
 ## How to use it
 1. Unzip into your projects folder → `tentaclyr-plotter/`.
 2. `cd tentaclyr-plotter && git init && git add . && git commit -m "spec pack v0.1"`, then push to a new GitHub repo.
