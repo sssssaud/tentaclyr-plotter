@@ -5,7 +5,7 @@ Small wins first. Each phase ends with a GitHub commit and a short note in `STAT
 | Phase | What | Done when | Status |
 |---|---|---|---|
 | **0** | Inventory: photos + model names of boards, motor labels, caliper measurements (docs/11) | docs/11 answered, machine.yaml MEASURE values replaced | ⏳ next |
-| **1** | Environment + purchased-part models (exact, from docs/02) | Each part renders, dims printed next to the datasheet values, V0 passes | pending |
+| **1** | Environment + purchased-part models (exact, from docs/02) | Each part renders, dims printed next to the datasheet values, V0 passes | ✅ done 2026-12-15 (253/253 features, STATUS.md) |
 | **2** | Frame + motion CAD: ring, rails, gantry, X-joints, motor mounts, idlers, belt paths | Static assembly complete | pending |
 | **3** | Toolhead CAD: back plate, Z axis, flexure pen, Hall mount, nib camera, belt clamps, chain anchors | Toolhead sub-assembly ≤ 450 g | pending |
 | **4** | Camera bridge, electronics bay, covers, bed, cable chains → premium look | Full assembly renders | pending |

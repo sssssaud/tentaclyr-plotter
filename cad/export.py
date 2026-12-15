@@ -2,6 +2,7 @@
 
     python3 cad/export.py          # exit 1 if any feature is off by more than TOL
 """
+import re
 import sys
 from pathlib import Path
 
@@ -26,7 +27,11 @@ def main() -> int:
     print(f"{'part':<20} {'material':<26} {'mass kg':>8}  MEASURE")
     for mod in MODULES:
         for m in mod.models(p):
-            cq.exporters.export(m.shape, str(ROOT / "out" / "step" / f"{m.name}.step"))
+            step = ROOT / "out" / "step" / f"{m.name}.step"
+            cq.exporters.export(m.shape, str(step))
+            # pin the header timestamp: unchanged geometry -> byte-identical file -> clean git diffs
+            step.write_text(re.sub(r"(FILE_NAME\('[^']*',)'[^']*'", r"\1'1970-01-01T00:00:00'",
+                                   step.read_text(), count=1))
             # OCC picks the view's up-vector itself and draws +Z down for this projectionDir;
             # spinning the part 180° about the view axis turns the picture upright (a rotation, not a mirror).
             upright = m.shape.rotate((0, 0, 0), SVG["projectionDir"], 180)

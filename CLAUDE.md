@@ -49,5 +49,6 @@ blender -b -P sim/blender/render_<name>.py
 
 ## Current status
 - Done: spec pack v0.1 (decisions, params, part dimensions, layout, toolhead, electronics, vision intent, CAD rules, sim plan, tests, roadmap). check_params ALL PASS.
-- Next: Phase 0 (Saud's measurements, docs/11), then Phase 1 (environment + purchased-part models).
-- Blockers: Q1 board identity (blocks the pin plan only), Q2 motor measurements, Q3 print-service limits.
+- Done: Phase 1 (2026-12-15): .venv CadQuery stack, `params/parts.yaml`, 21 purchased-part models in `cad/parts/`, `cad/export.py` → 253/253 features within 0.01 mm, 282 tests. Details in STATUS.md.
+- Next: Phase 2 (frame + motion CAD) after Saud's OK; Phase 0 measurements (docs/11) run in parallel.
+- Blockers: Q1 board identity (pin plan only), Q2 motor measurements, Q3 print-service limits, Q12 belt-line X positions (motor mounts, Phase 2), Q10/Q11 flexure force vs pen-lift time (Phase 3).

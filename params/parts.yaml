@@ -148,9 +148,13 @@ ext2020:
 camera_module3_wide:               # overhead camera (FOV/sensor: machine.yaml camera_overhead)
   doc: P9
   pcb: [25, 23.86]
-  height: 12.4
+  pcb_t: 1.12                      # product brief p.4 drawing
+  lens_block: 10.8                 # square lens housing, centred left-right (drawing)
+  height: 12.4                     # brief text; its drawing shows 12 lens tip -> back connector: 12.4 kept as envelope
   hole_d: 2.2
-  hole_positions: null             # "same as Camera Module 2": take from the official drawing
+  hole_positions: null             # drawing says "same as Camera Module 2", no centres: measure on arrival (Q9)
+  lens_center_y: null              # not dimensioned: model centres it (placeholder)
+  measure: [hole_positions, lens_center_y]
 
 t8_screw:                          # lead in machine.yaml motion.z_lead_mm
   doc: P10
@@ -186,6 +190,7 @@ magnet:                            # N35-N52 disc; final size from the flexure b
   doc: P13
   d: 4
   t: 2
+  measure: [d, t]                  # final size comes from the flexure bench test
 
 shim:                              # spring steel, flexure leaves
   doc: P14
@@ -197,6 +202,10 @@ raspberry_pi4:                     # owned
   hole_d: 2.7                      # M2.5
   hole_pattern: [58, 49]
   hole_edge: 3.5                   # hole centres from the board edges
+  corner_r: 3.0                    # official mechanical drawing (RP-008343)
+  component_z_max: 16.0            # tallest part above the board (USB stacks), official drawing
+  pcb_t: 1.6                       # NOT on the drawing: common FR-4 thickness, placeholder (Q16)
+  measure: [pcb_t]
 
 arduino_uno:                       # owned; docs/02: verify holes against your board
   doc: P16
@@ -217,6 +226,7 @@ endstop:                           # optical slot type: nothing given until meas
 psu:                               # Mean Well LRS-150-24; docs/02: verify on its datasheet
   doc: P20
   size: [159, 97, 30]
+  measure: [size]                  # "verify on its datasheet"
 
 endoscope:                         # USB nib camera, 720p
   doc: P21

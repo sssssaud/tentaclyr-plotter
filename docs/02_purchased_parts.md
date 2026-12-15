@@ -116,6 +116,7 @@ Sources: [2040 6 mm slot data sheet](https://www.systeal.com/en/profiles-20-seri
 | FOV (wide) | 120° diagonal, **102° H × 67° V** |
 | Focus | 5 cm – ∞, autofocus |
 
+Product brief p.4 drawing (Wide): PCB **1.12** thick, lens housing **10.8 × 10.8** centred left-right, lens Ø6.95, lens tip → back connector **12** (the brief's text says 12.4: kept as the envelope). Hole centres are not dimensioned ("same as Camera Module 2"): **MEASURE** on arrival.
 Sources: [Camera Module 3 product brief](https://cdn.sparkfun.com/assets/c/b/3/a/1/Camera_Module_3_Product_Brief.pdf), [sensor assembly brief (H/V FOV)](https://datasheets.raspberrypi.com/camera/sensor-assembly-product-brief.pdf), [hackster spec (25 × 24 × 12.4 wide)](https://hackster.io/products/buy/102466).
 
 ## P10. T8 lead screw, lead 8, 100 mm + brass nut (BUY 1)
@@ -144,7 +145,8 @@ Fallback if unavailable: SS49E plus an ADS1115 16-bit ADC.
 
 ## P15. Raspberry Pi 4 (owned)
 85 × 56 board, 4 × Ø2.7 holes (M2.5) on a **58 × 49** pattern, 3.5 from the edges.
-Source: [Pi 4 mechanical drawing](https://docs.rs-online.com/538b/A700000008186857.pdf).
+Official drawing (RP-008343) adds: corner radius **3.0**, tallest parts **Z = 16.0** above the board (USB stacks; Ethernet 13.5, GPIO 8.5). Board thickness and connector overhang past the edge are not on it: **MEASURE** (Q16).
+Source: [Pi 4 mechanical drawing](https://docs.rs-online.com/538b/A700000008186857.pdf), [official RP-008343](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf).
 
 ## P16. Arduino Uno R3 (owned)
 68.6 × 53.3. Holes at (13.97, 2.54), (15.24, 50.8), (66.04, 7.62), (66.04, 35.56) from the lower-left corner. **Verify against your board.**
