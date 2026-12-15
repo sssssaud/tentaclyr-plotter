@@ -117,18 +117,26 @@ gt2_idler_smooth:                  # bearing inside (buy 4); belt BACK touches i
 ext2040:                           # black anodised, 6 mm slot
   doc: P8
   section: [20, 40]
-  slot: 6
-  center_hole_d: 4.2               # tap M5
+  slot: 6                          # slot family
+  slot_opening: 6.2                # haluminium S6 datasheet (docs/02 P8)
+  slot_depth: 6.1                  # face -> slot bottom ("T-slot height")
+  center_hole_d: 4.2               # tap M5 (docs/11 Q15: confirm with the seller)
   mass_kg_per_m: 0.93
   I_cm4: [5.4, 1.52]               # strong, weak axis
+  lip_t: null                      # T-cavity behind the lips is in no source: not modelled, measure (Q9)
+  measure: [lip_t]
 
 ext2020:
   doc: P8
   section: [20, 20]
   slot: 6
+  slot_opening: 6.2
+  slot_depth: 6.1
   center_hole_d: 4.2
   mass_kg_per_m: 0.50
   I_cm4: 0.72                      # moved from machine.yaml `parts:` (beam sag, check 16)
+  lip_t: null
+  measure: [lip_t]
 
 camera_module3_wide:               # overhead camera (FOV/sensor: machine.yaml camera_overhead)
   doc: P9

@@ -98,6 +98,9 @@ Idler axles: M5 bolts with shoulder or M5 + spacer, supported on **both** ends (
 | 2040 | 20 × 40 | 6 | Ø4.2 (tap M5) | 0.93 kg/m | 5.4 / 1.52 cm⁴ |
 | 2020 | 20 × 20 | 6 | Ø4.2 (tap M5) | ~0.50 kg/m | 0.72 cm⁴ |
 
+Slot detail, from the [haluminium S6 20-series datasheet](https://fabacademy.org/2021/labs/agrilab/students/antonio-anaya/files/week10/profile_alum_2020_datasheet.pdf): slot opening **6.2**, slot depth (face → slot bottom) **6.1**, diagonal webs 1.5. No source dimensions the T-cavity behind the lips or the inner hollows, so the CAD models each slot as a plain 6.2 × 6.1 groove and takes mass from the kg/m above. **MEASURE** the lip thickness (Q9).
+Vendor note: that datasheet shows a **φ5** centre hole, and its 2040 at 0.90 kg/m, 4.64 / 1.42 cm⁴. This design taps M5 into the beam ends, which needs **Ø4.2**: confirm with the seller (Q15).
+
 Cut list: 2040 × 2 @ 600 (sides), 2040 × 2 @ 570 (front/rear), 2020 × 1 @ 600 (X beam), 2020 for the camera bridge (2 uprights + 1 crossbar, lengths from CAD).
 Ask the seller for **square, deburred cuts ±0.2** and tapped M5 ends where butt joints are used.
 Sources: [2040 6 mm slot data sheet](https://www.systeal.com/en/profiles-20-series/31-aluminium-profile-6mm-slot-20x40.html), [2020 data](https://fab.academany.org/2021/labs/agrilab/students/antonio-anaya/files/week10/profile_alum_2020_datasheet.pdf).

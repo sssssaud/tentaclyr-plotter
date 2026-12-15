@@ -1,0 +1,46 @@
+"""Build every part -> out/step/<name>.step + out/drawings/<name>_iso.svg, then print the proof table.
+
+    python3 cad/export.py          # exit 1 if any feature is off by more than TOL
+"""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))      # so `python3 cad/export.py` works from any folder
+
+import cadquery as cq  # noqa: E402
+
+from cad.params import load  # noqa: E402
+from cad.parts import MODULES  # noqa: E402
+
+TOL = 0.01                          # mm, same gate as tests/test_parts.py
+SVG = {"projectionDir": (1, -1, 0.8), "showHidden": False, "width": 900, "height": 500,
+       "marginLeft": 20, "marginTop": 20, "strokeWidth": 0.4}
+
+
+def main() -> int:
+    p = load()
+    (ROOT / "out" / "step").mkdir(parents=True, exist_ok=True)
+    (ROOT / "out" / "drawings").mkdir(parents=True, exist_ok=True)
+
+    print(f"{'part':<16} {'material':<26} {'mass kg':>8}  MEASURE")
+    for mod in MODULES:
+        for m in mod.models(p):
+            cq.exporters.export(m.shape, str(ROOT / "out" / "step" / f"{m.name}.step"))
+            cq.exporters.export(m.shape, str(ROOT / "out" / "drawings" / f"{m.name}_iso.svg"), opt=SVG)
+            mass = f"{m.mass_kg:.3f}" if m.mass_kg is not None else "weigh"
+            print(f"{m.name:<16} {m.material:<26} {mass:>8}  {', '.join(m.measure) or '-'}")
+
+    rows = [r for mod in MODULES for r in mod.checks(p)]
+    bad = [r for r in rows if abs(r.delta) > TOL]
+    print(f"\n{'part':<16} {'feature':<34} {'spec':>8} {'model':>9} {'delta':>8}")
+    for r in rows:
+        flag = "  MEASURE" if r.placeholder else ""
+        mark = "  <-- FAIL" if r in bad else ""
+        print(f"{r.part:<16} {r.feature:<34} {r.spec:>8.3f} {r.measured:>9.4f} {r.delta:>+8.4f}{flag}{mark}")
+    print(f"\n{len(rows) - len(bad)}/{len(rows)} features within {TOL} mm")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
