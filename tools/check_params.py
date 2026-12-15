@@ -5,7 +5,7 @@ Run after ANY change to params/*.yaml:
     python3 tools/check_params.py
 
 Prints one line per check and exits non-zero if anything fails.
-Only needs PyYAML (pip install pyyaml).
+Reads params/machine.yaml, media.yaml and parts.yaml. Only needs PyYAML.
 """
 import math
 import sys
@@ -16,6 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 M = yaml.safe_load((ROOT / "params" / "machine.yaml").read_text())
 MEDIA = yaml.safe_load((ROOT / "params" / "media.yaml").read_text())
+P = yaml.safe_load((ROOT / "params" / "parts.yaml").read_text())
 
 results = []
 
@@ -26,11 +27,10 @@ def check(name, ok, detail):
 
 t = M["travel"]
 f = M["frame"]
-p = M["parts"]
 th = M["toolhead"]
 mo = M["motion"]
 z_paper = M["zones"]["paper"]
-L_block = p["mgn12h_block_len_max"]
+L_block = P["mgn12h"]["L"]
 
 # 1. Steps per mm -------------------------------------------------------------
 full_steps = 360.0 / mo["motor_step_angle_deg"]
@@ -79,7 +79,7 @@ check("Beam lengths match ring",
       f"side {f['side_beam_length']}, front/rear {f['front_rear_beam_length']}")
 
 # 6. X beam ends land on the Y carriages -------------------------------------
-half_w = p["mgn12h_block_width"] / 2
+half_w = P["mgn12h"]["W"] / 2
 ok = (left_c - half_w <= xb0 <= left_c + half_w) and (right_c - half_w <= xb1 <= right_c + half_w)
 check("X beam ends over Y carriages", ok, f"beam {xb0}..{xb1}, carriages {left_c}+/-{half_w}, {right_c}+/-{half_w}")
 
@@ -114,19 +114,19 @@ check("Z stroke clears tallest object", t["z"] >= media_top + 5,
 bw = f["belt_width"]
 belt_low = min(f["belt_planes_z"].values()) - bw / 2
 beam_top = f["x_beam"]["z0"] + 20
-carriage_top = f["x_beam"]["z0"] + 10 + p["mgn12h_block_width"] / 2
+carriage_top = f["x_beam"]["z0"] + 10 + P["mgn12h"]["W"] / 2
 gap_planes = abs(f["belt_planes_z"]["A"] - f["belt_planes_z"]["B"]) - bw
 check("Belts above X beam", belt_low - beam_top >= M["clearances"]["min_belt"], f"gap {belt_low - beam_top:.1f}")
 check("Belts above X carriage", belt_low - carriage_top >= M["clearances"]["min_belt"],
       f"gap {belt_low - carriage_top:.1f}")
 check("Gap between belt planes", gap_planes >= M["clearances"]["min_belt"], f"gap {gap_planes:.1f}")
 check("Y carriage top = joint plate base",
-      f["y_rails"]["mount_z"] + p["mgn12h_assembly_height"] <= f["x_beam"]["z0"],
-      f"carriage top {f['y_rails']['mount_z'] + p['mgn12h_assembly_height']}, beam bottom {f['x_beam']['z0']}")
+      f["y_rails"]["mount_z"] + P["mgn12h"]["H"] <= f["x_beam"]["z0"],
+      f"carriage top {f['y_rails']['mount_z'] + P['mgn12h']['H']}, beam bottom {f['x_beam']['z0']}")
 
 # 11. Motors and front idlers stay clear of the X-joints ----------------------
 jd = f["joint_half_depth_y"]
-r_idl = p["idler_flange_radius"]
+r_idl = P["gt2_idler_toothed"]["flange_od"] / 2
 rear_gap = f["motor_pulley_y"] - r_idl - (t["y"] + off + jd)
 front_gap = (0 + off - jd) - (f["front_idler_y"] + r_idl)
 check("Rear pulleys vs gantry", rear_gap >= mn, f"gap {rear_gap:.1f}")
@@ -180,15 +180,15 @@ check("Camera above toolhead", H - obst_top_z >= 50, f"camera z {H}, toolhead to
 # 16. X-beam sag under the toolhead -------------------------------------------
 span = right_c - left_c
 F = th["mass_budget_g"] / 1000 * 9.81
-E = p["aluminium_E_mpa"]
-I = p["ext2020_second_moment_mm4"]
+E = P["materials"]["aluminium_E_mpa"]
+I = P["ext2020"]["I_cm4"] * 1e4     # cm^4 -> mm^4
 d = F * span ** 3 / (48 * E * I)
 check("X beam mid-span sag", d <= M["beam_deflection_limit_mm"], f"{d:.4f} mm over {span} mm span")
 
 # 17. Motor torque margin for Y moves -----------------------------------------
 mass = sum(M["y_moving_mass_g"].values()) / 1000
 force = mass * mo["max_accel_xy"] / 1000
-r = p["gt2_20t_pitch_diameter"] / 2 / 1000
+r = mo["pulley_teeth"] * mo["belt_pitch"] / math.pi / 2 / 1000   # pitch radius, m
 torque = force * r            # worst case: one motor alone
 margin = mo["motor_holding_torque_nm"] / torque
 check("Torque margin (Y accel)", margin >= 5, f"need {torque*1000:.1f} mN.m, have {mo['motor_holding_torque_nm']*1000:.0f} -> x{margin:.0f}")

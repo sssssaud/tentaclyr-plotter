@@ -25,6 +25,7 @@ What this is: the complete engineering spec for the machine, so Claude Code can 
 | `docs/11_open_questions.md` | What you need to measure / tell |
 | `params/machine.yaml` | **All dimensions in one place** |
 | `params/media.yaml` | Paper and notebook catalogue |
+| `params/parts.yaml` | docs/02 purchased-part numbers in machine-readable form (MEASURE lists, nulls fail loudly) |
 | `tools/check_params.py` | 38 automatic checks (currently ALL PASS) |
 | `firmware/fluidnc_config_TEMPLATE.yaml` | Motion firmware starting point (pins TBD) |
 

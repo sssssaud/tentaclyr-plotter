@@ -14,10 +14,10 @@ The handwriting AI comes later. This project is the machine.
 ```
 CLAUDE.md, README.md, PROMPT_FOR_CLAUDE_CODE.md, STATUS.md (create)
 docs/       00 decisions … 11 open questions (the spec)
-params/     machine.yaml, media.yaml (single source of truth)
+params/     machine.yaml, media.yaml, parts.yaml (single source of truth; parts.yaml = docs/02 numbers)
 tools/      check_params.py (must print ALL PASS)
 firmware/   fluidnc_config_TEMPLATE.yaml
-cad/        params.py, parts/, printed/, assembly.py, export.py      (to create)
+cad/        params.py (the one loader), parts/, printed/, assembly.py, export.py      (to create)
 sim/        kinematics.py, belts.py, collisions.py, report.py, blender/ (to create)
 out/        step/, stl/, glb/, drawings/, video/, bom.csv            (generated)
 tests/      test_*.py (pytest), results.md (physical test log)

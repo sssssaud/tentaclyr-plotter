@@ -10,7 +10,7 @@
 ## 2. Code structure
 ```
 cad/
-  params.py            # loads params/machine.yaml + media.yaml, exposes typed constants
+  params.py            # loads params/machine.yaml + media.yaml + parts.yaml; part() raises on values docs/02 doesn't give
   parts/               # PURCHASED parts, exact from docs/02 (nema17.py, mgn12h.py, mgn7h.py, gt2.py, ext2040.py ...)
   printed/             # parts we print (x_joint.py, motor_mount_a.py, toolhead_plate.py, flexure.py ...)
   assembly.py          # full machine, every part placed by named mates, pose set by (x, y, z) machine position

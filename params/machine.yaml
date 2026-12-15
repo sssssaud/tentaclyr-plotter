@@ -2,7 +2,7 @@
 # Units: mm, degrees, grams, seconds.
 #
 # RULES
-#  1. CAD, simulation and firmware config READ from this file. No magic numbers in code.
+#  1. CAD, simulation and firmware config READ from this file (+ parts.yaml for bought parts). No magic numbers in code.
 #  2. After changing any value, run:  python3 tools/check_params.py   (must print ALL PASS)
 #  3. Tags:  # anchor = locked decision, change only with Saud's OK
 #            # start  = starting value, CAD phase may refine it (then re-run the checks)
@@ -77,14 +77,7 @@ frame:
   motor_pulley_y: 480                   # rear motor shaft centres (start)
   front_idler_y: 0                      # front idler centres (start)
 
-parts:                                   # purchased-part dimensions used by checks (see docs/02)
-  mgn12h_block_len_max: 47.6             # HIWIN 45.4, clones up to 47.6 -> MEASURE yours
-  mgn12h_block_width: 27
-  mgn12h_assembly_height: 13
-  gt2_20t_pitch_diameter: 12.732
-  idler_flange_radius: 9.0               # MEASURE (18 mm OD typical)
-  ext2020_second_moment_mm4: 7200        # 0.72 cm^4
-  aluminium_E_mpa: 69000
+# Purchased-part dimensions (MGN12H, idlers, extrusion I, ...) live in params/parts.yaml.
 
 toolhead:
   fixed_body:                     # envelope relative to pen axis (start)

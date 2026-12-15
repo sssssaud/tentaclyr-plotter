@@ -1,0 +1,206 @@
+# TENTACLYR Plotter Mk1 — purchased-part dimensions, transcribed from docs/02_purchased_parts.md.
+# docs/02 keeps the prose, links and tolerance notes; this file holds the numbers code reads.
+#
+# RULES
+#  1. Values use the SAME UNITS as the docs/02 tables (cm^4, kg/m, kg), so they can be compared 1:1.
+#     Code converts. Values that already live in machine.yaml (belt pitch/width, pulley teeth,
+#     z lead, camera FOV) are NOT repeated here.
+#  2. `doc:` = the docs/02 section. `measure:` = keys that are placeholders until Saud's caliper
+#     reading (docs/11 Q2, Q9). Where docs/02 gives a range, the placeholder is the end that is
+#     worst for clearance.
+#  3. `null` = docs/02 doesn't give it. cad/params.py raises if code reads one: take it from the
+#     part's linked source (note it here) or measure it.
+#  4. tests/test_params.py fails if a non-measure number here does not appear in its docs/02 section.
+#     After any change: python3 tools/check_params.py (ALL PASS) and pytest -q.
+
+materials:
+  aluminium_E_mpa: 69000           # moved from machine.yaml `parts:` (beam sag, check 16)
+
+nema17:                            # motors A and B (owned, 2)
+  doc: P1
+  face: 42.3                       # square faceplate, chamfered corners
+  hole_pitch: 31.0                 # 4 x M3 on this square
+  hole_depth: 4.5
+  boss_d: 22.0                     # pilot boss: centres the motor in its mount
+  boss_h: 2.0
+  shaft_d: 5.0
+  shaft_flat_depth: 0.5            # D-flat
+  shaft_len: 24                    # from the face, typ. 20-24
+  body_len: 60                     # 34-60 by model -> worst case until measured (Q2)
+  measure: [shaft_flat_depth, shaft_len, body_len]
+
+nema17_pancake:                    # Z motor (buy 1): same flange as P1
+  doc: P2
+  base: nema17
+  body_len: 25                     # ~20-25 -> worst case until measured
+  shaft_len: 24                    # not given for P2 -> P1 value until measured
+  measure: [body_len, shaft_len, shaft_flat_depth]
+
+mgn12h:                            # HIWIN MGN12H block (buy 3: 2 Y + 1 X)
+  doc: P3
+  H: 13                            # rail bottom -> block top (assembly height)
+  H1: 3                            # rail bottom -> block bottom
+  N: 7.5                           # rail side -> block side
+  W: 27                            # block width
+  B: 20                            # 4 x M3 hole pattern, across
+  C: 20                            # 4 x M3 hole pattern, along
+  thread_depth: 3.5                # screws must not engage more (V8)
+  L1: 32.4                         # steel body
+  L: 47.6                          # HIWIN 45.4 with seals, clones up to 47.6 -> worst case until measured
+  mass_kg: 0.050
+  measure: [L]
+
+mgn12_rail:                        # MGNR12R (lengths are in machine.yaml)
+  doc: P3
+  WR: 12
+  HR: 8
+  cbore_d: 6
+  cbore_h: 4.5
+  hole_d: 3.5                      # M3 x 8 screws into M3 T-nuts
+  pitch: 25
+  end: 10                          # E, symmetric
+  mass_kg_per_m: 0.65
+
+mgn7h:                             # Z axis block on the toolhead (buy 1)
+  doc: P4
+  H: 8
+  H1: 1.5
+  N: 5
+  W: 17
+  B: 12                            # 4 x M2
+  C: 13
+  thread_depth: 2.5
+  L: 30.8
+  mass_kg: 0.012
+  measure: [L]
+
+mgn7_rail:
+  doc: P4
+  WR: 7
+  HR: 4.8
+  cbore_d: 4.2
+  cbore_h: 2.3
+  hole_d: 2.4                      # M2 x 6
+  pitch: 15
+  length: 100
+  end: null                        # not given; symmetric like P3 until measured
+  measure: [end]
+
+gt2_belt:                          # 6 mm, genuine Gates 2GT or LDO (pitch/width: machine.yaml)
+  doc: P5
+  thickness: 1.38
+  measure: [thickness]
+
+gt2_pulley_20t:                    # drive pulley, 5 mm bore (buy 2); pitch Ø = teeth x pitch / pi
+  doc: P6
+  bore: 5
+  tip_d: 12.2
+  flange_od: 16
+  length: 16
+  measure: [flange_od, length]
+
+gt2_idler_toothed:                 # 20T, bearing inside (buy 6); belt TEETH touch it
+  doc: P7
+  bore: 5
+  flange_od: 18                    # flange radius 9 is used by check 11
+  width: 9                         # ~8.5-9 -> worst case for docs/11 Q14
+  measure: [flange_od, width]
+
+gt2_idler_smooth:                  # bearing inside (buy 4); belt BACK touches it
+  doc: P7
+  bore: 5
+  contact_od: 12.2
+  flange_od: 18
+  width: 9
+  measure: [contact_od, flange_od, width]
+
+ext2040:                           # black anodised, 6 mm slot
+  doc: P8
+  section: [20, 40]
+  slot: 6
+  center_hole_d: 4.2               # tap M5
+  mass_kg_per_m: 0.93
+  I_cm4: [5.4, 1.52]               # strong, weak axis
+
+ext2020:
+  doc: P8
+  section: [20, 20]
+  slot: 6
+  center_hole_d: 4.2
+  mass_kg_per_m: 0.50
+  I_cm4: 0.72                      # moved from machine.yaml `parts:` (beam sag, check 16)
+
+camera_module3_wide:               # overhead camera (FOV/sensor: machine.yaml camera_overhead)
+  doc: P9
+  pcb: [25, 23.86]
+  height: 12.4
+  hole_d: 2.2
+  hole_positions: null             # "same as Camera Module 2": take from the official drawing
+
+t8_screw:                          # lead in machine.yaml motion.z_lead_mm
+  doc: P10
+  d: 8
+  length: 100                      # see docs/11 Q13: the toolhead envelope fits <= ~82
+
+t8_nut:                            # brass, typical
+  doc: P10
+  flange_d: 22
+  flange_t: 3.5
+  body_d: 10.2
+  length: 15
+  hole_d: 3.5                      # 4 holes
+  hole_pcd: 16
+  measure: [flange_d, flange_t, body_d, length, hole_d, hole_pcd]
+
+coupler_5_8:
+  doc: P11
+  d: 19
+  length: 25
+  measure: [d, length]
+
+drv5055:                           # TO-92 (LPG) Hall sensor
+  doc: P12
+  body: [4.00, 3.15]               # package body, plus leads
+  thickness: null                  # not given: take from the TI datasheet
+
+magnet:                            # N35-N52 disc; final size from the flexure bench test
+  doc: P13
+  d: 4
+  t: 2
+
+shim:                              # spring steel, flexure leaves
+  doc: P14
+  thickness: [0.10, 0.15, 0.20]
+
+raspberry_pi4:                     # owned
+  doc: P15
+  pcb: [85, 56]
+  hole_d: 2.7                      # M2.5
+  hole_pattern: [58, 49]
+  hole_edge: 3.5                   # hole centres from the board edges
+
+arduino_uno:                       # owned; docs/02: verify holes against your board
+  doc: P16
+  pcb: [68.6, 53.3]
+  holes: [[13.97, 2.54], [15.24, 50.8], [66.04, 7.62], [66.04, 35.56]]   # from lower-left corner
+  hole_d: null                     # not given: take from the official drawing
+
+tmc2209:                           # stepstick
+  doc: P18
+  footprint: [15.24, 20.32]
+
+endstop:                           # optical slot type: nothing given until measured (Q9)
+  doc: P19
+  pcb: null
+  slot: null
+  measure: [pcb, slot]
+
+psu:                               # Mean Well LRS-150-24; docs/02: verify on its datasheet
+  doc: P20
+  size: [159, 97, 30]
+
+endoscope:                         # USB nib camera, 720p
+  doc: P21
+  tube_d: 8
+  tube_len: null
+  measure: [tube_d, tube_len]

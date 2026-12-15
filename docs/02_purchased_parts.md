@@ -3,6 +3,7 @@
 Model every part below in `cad/parts/` exactly as listed. Values marked **MEASURE** vary between sellers.
 Use the listed value as a placeholder, flag it in the model, and replace it with Saud's caliper reading (docs/11) before final CAD.
 Tolerance notes are for printed parts that mate with these parts (see docs/07).
+The numbers code reads live in `params/parts.yaml` (same units as these tables). `tests/test_params.py` fails if a non-MEASURE value there is missing from its section here.
 
 ---
 
