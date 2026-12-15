@@ -20,3 +20,6 @@ out/glb/
 .DS_Store
 .idea/
 .vscode/
+
+# build_all.py stage logs (regenerated every run)
+out/reports/*.log
