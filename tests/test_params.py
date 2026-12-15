@@ -46,8 +46,8 @@ def test_parts_yaml_matches_docs02():
 
 
 def test_unknown_value_fails_loudly():
-    with pytest.raises(ValueError, match="P19 'pcb'"):
-        part(load(), "endstop")["pcb"]
+    with pytest.raises(ValueError, match="P9 'hole_positions'"):
+        part(load(), "camera_module3_wide")["hole_positions"]
 
 
 def test_pancake_inherits_flange_not_body():

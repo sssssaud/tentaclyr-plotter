@@ -46,3 +46,13 @@ def boundary(shape: cq.Workplane, a, b) -> float:
         else:
             hi = mid
     return (lo + hi) / 2 * length
+
+
+def hole_xyd(shape: cq.Workplane, x: float, y: float, z: float, reach: float) -> tuple[float, float, float]:
+    """Centre x, centre y and diameter of a vertical hole near (x, y), probed at height z.
+    reach must exceed the hole radius but stay inside the surrounding material."""
+    xp = boundary(shape, (x, y, z), (x + reach, y, z))
+    xm = boundary(shape, (x, y, z), (x - reach, y, z))
+    yp = boundary(shape, (x, y, z), (x, y + reach, z))
+    ym = boundary(shape, (x, y, z), (x, y - reach, z))
+    return x + (xp - xm) / 2, y + (yp - ym) / 2, xp + xm

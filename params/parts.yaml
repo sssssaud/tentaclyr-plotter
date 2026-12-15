@@ -183,8 +183,9 @@ coupler_5_8:
 
 drv5055:                           # TO-92 (LPG) Hall sensor
   doc: P12
-  body: [4.00, 3.15]               # package body, plus leads
-  thickness: null                  # not given: take from the TI datasheet
+  body: [4.00, 3.15]               # package body (width x height), plus leads
+  thickness: 1.52                  # TI DRV5055 Rev. C "LPG 4 mm x 1.52 mm" (read as thickness): placeholder
+  measure: [thickness]
 
 magnet:                            # N35-N52 disc; final size from the flexure bench test
   doc: P13
@@ -211,17 +212,27 @@ arduino_uno:                       # owned; docs/02: verify holes against your b
   doc: P16
   pcb: [68.6, 53.3]
   holes: [[13.97, 2.54], [15.24, 50.8], [66.04, 7.62], [66.04, 35.56]]   # from lower-left corner
-  hole_d: null                     # not given: take from the official drawing
+  hole_d: 3.2                      # Arduino Uno R3 product reference manual (M3 clearance)
+  pcb_t: 1.6                       # same source; clones run 1.2-1.6
+  measure: [hole_d, pcb_t]         # owned board: calipers (docs/11 Q16)
 
 tmc2209:                           # stepstick
   doc: P18
   footprint: [15.24, 20.32]
+  pcb_t: 1.5                       # measured by a user (github DFR-RollerBlinds #13): placeholder
+  heatsink: [9, 9, 12]             # same source, 12 tall above the PCB: placeholder
+  measure: [pcb_t, heatsink]
 
-endstop:                           # optical slot type: nothing given until measured (Q9)
+endstop:                           # optical slot type (RepRap/RAMPS TCST2103 module): all placeholders (Q9)
   doc: P19
-  pcb: null
-  slot: null
-  measure: [pcb, slot]
+  pcb: [33, 20]                    # module board, Botland listing "33 x 20 x 10"
+  pcb_t: 1.6                       # not listed: common FR-4
+  body: [24.5, 6.3, 10.8]          # Vishay TCST2103 L x W x H
+  gap: 3.1                         # Vishay TCST2103 slot width
+  slot_depth: 7                    # RoboticsDNA TCST2103 listing
+  tab_hole_d: 3.3                  # BC Robotics TCST2103 with tabs
+  tab_pitch: 19                    # same source
+  measure: [pcb, pcb_t, body, gap, slot_depth, tab_hole_d, tab_pitch]
 
 psu:                               # Mean Well LRS-150-24; docs/02: verify on its datasheet
   doc: P20
@@ -231,5 +242,37 @@ psu:                               # Mean Well LRS-150-24; docs/02: verify on it
 endoscope:                         # USB nib camera, 720p
   doc: P21
   tube_d: 8
-  tube_len: null
+  tube_len: 40                     # UNSOURCED: listings give only cable length; long end of typical heads (clearance-safe), Q17
   measure: [tube_d, tube_len]
+
+# ---- P22 fasteners (heads: ISO 4762; holes: docs/07) ----
+screw_m3:
+  doc: P22
+  d: 3
+  head_d: 5.5
+  head_h: 3.0
+  lengths: [6, 8, 10, 12, 16, 20]
+  clearance_d: 3.4
+
+screw_m5:
+  doc: P22
+  d: 5
+  head_d: 8.5
+  head_h: 5.0
+  lengths: [8, 10, 12]
+  clearance_d: 5.5
+
+tnut_6slot:                        # hammer-head sliding T-nut, 20-series 6 mm slot (M3 and M5)
+  doc: P22
+  length: 10                       # common listing "10 x 9 x 4.5, step 6 x 1.5"
+  width: 9
+  height: 4.5
+  tongue: [6, 1.5]
+  measure: [length, width, height, tongue]
+
+insert_m3:                         # heat-set insert, M3
+  doc: P22
+  hole_d: 4.2                      # docs/07: hole Ø4.0-4.2 (upper end), 5.7 deep
+  length: 5.7
+  od: 4.2                          # insert body Ø not given: modelled as its hole
+  measure: [od]

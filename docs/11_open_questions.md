@@ -18,3 +18,4 @@
 | Q14 | Stacked joint idlers (F5): belt planes are 10 mm apart and idlers are ~9 mm wide (MEASURE) → **~1 mm** for a spacer, unchecked. If measured idlers are > 9.5 mm, widen `belt_planes_z`. | Calipers on the idlers (Q9) | Phase 2 X-joints |
 | Q15 | Extrusion centre hole: this design taps **M5** into the beam ends, which needs a **Ø4.2** core hole (docs/02 P8). The haluminium 20-series datasheet shows **φ5**, which can't take an M5 tap. | Ask the seller before ordering (with Q4) | Frame joints, Phase 2 + order |
 | Q16 | Owned boards (measurable now): Pi 4 board thickness + how far USB/Ethernet stick out past the edge; Arduino Uno hole Ø, board thickness, tallest part (USB-B / barrel jack) | Calipers | Pi model placeholder, Uno model (deferred), bay layout Phase 4 |
+| Q17 | Endoscope rigid tip length (P21): no listing gives it; modelled 40 (unsourced placeholder) | Calipers on arrival | Nib-camera bracket clearance (Phase 3) |

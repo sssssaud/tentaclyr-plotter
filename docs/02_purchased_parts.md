@@ -138,6 +138,7 @@ Typical Ø19 × 25 long. **MEASURE**.
 Put a 0.01 µF (or larger) ceramic capacitor from VCC to GND at the sensor.
 Source: [TI DRV5055 datasheet](https://www.ti.com/lit/gpn/DRV5055), [A1 part details](https://ti.com/product/DRV5055/part-details/DRV5055A1QLPG).
 Fallback if unavailable: SS49E plus an ADS1115 16-bit ADC.
+Thickness: TI datasheet Rev. C lists the LPG package as "4 mm × 1.52 mm"; modelled as 1.52 thick (**MEASURE**).
 
 ## P13. Neodymium magnets N35–N52 disc, Ø4 × 2 (BUY a pack). Final size is chosen in the flexure bench test.
 
@@ -150,15 +151,18 @@ Source: [Pi 4 mechanical drawing](https://docs.rs-online.com/538b/A7000000081868
 
 ## P16. Arduino Uno R3 (owned)
 68.6 × 53.3. Holes at (13.97, 2.54), (15.24, 50.8), (66.04, 7.62), (66.04, 35.56) from the lower-left corner. **Verify against your board.**
+Hole Ø3.2 and board 1.6 thick per the Arduino Uno R3 product reference manual (clones: 1.2–1.6): **MEASURE** (Q16).
 
 ## P17. ESP32 board + stepstick driver carrier (owned, **identity unknown → Q1**)
 Do not model until Saud sends photos and model names.
 
 ## P18. TMC2209 stepstick drivers (BUY 3 + 1 spare)
 15.24 × 20.32 footprint (0.6" × 0.8"). Standalone mode microsteps are set by MS1/MS2 (MS1 = MS2 = high → 16).
+Height not in BTT's data: board 1.5 + heatsink 9 × 9 × 12 as measured by a user (github DFR-RollerBlinds #13): **MEASURE**.
 
 ## P19. Optical endstops, slot type (BUY 3: X-min, Y-min, Z-max)
 Common modules output 5 V logic. ESP32 inputs are 3.3 V, so use a divider, a 3.3 V supply if the module allows, or a level shifter. **MEASURE** PCB and slot.
+Placeholders until measured: module PCB 33 × 20 (Botland RAMPS optical endstop), TCST2103 body 24.5 × 6.3 × 10.8 with a 3.1 gap (Vishay), slot 7 deep (RoboticsDNA), tab holes Ø3.3 on 19 (BC Robotics).
 
 ## P20. Power
 | Part | Spec |
@@ -169,9 +173,11 @@ Common modules output 5 V logic. ESP32 inputs are 3.3 V, so use a divider, a 3.3
 | Stop button | Panel push button wired to FluidNC feed-hold/reset |
 
 ## P21. USB nib camera: 8 mm endoscope, 720p, fixed focus ~3–8 cm, with LEDs (BUY 1). **MEASURE** tube Ø and length.
+Rigid tip length: no listing gives it (only cable length) → 40 placeholder, unsourced (docs/11 Q17).
 
 ## P22. Misc (BUY)
 Cable chains 10 × 10 (~1.5 m), 4-core shielded cable (Hall sensor), motor extension cables, 24 V COB LED strip 5000 K CRI > 90 (1 m) + aluminium diffuser channel, logic-level MOSFET module, M3/M5 T-nuts for 6 mm slot (×60), M3 heat-set inserts (×60), M3 screws 6/8/10/12/16/20, M5 screws 8/10/12, 2040 corner brackets ×8, 2020 brackets ×4, rubber feet ×4, flexible magnet strips (paper hold-down).
+Modelled fasteners: socket heads per ISO 4762 (M3 head Ø5.5 × 3.0, M5 head Ø8.5 × 5.0); clearance holes Ø3.4 / Ø5.5 and the M3 heat-set insert hole Ø4.0–4.2 × 5.7 per docs/07. T-nut placeholder: hammer-head 10 × 9 × 4.5 with a 6 × 1.5 tongue (common listing), **MEASURE**.
 
 ## P23. Bed
 6 mm aluminium composite panel (or 6 mm acrylic), 610 × 600 base. Inside the ring opening, a 0.5–0.8 mm galvanised steel sheet (for magnets) topped with matte black vinyl.

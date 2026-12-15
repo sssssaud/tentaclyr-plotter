@@ -4,7 +4,7 @@ Live save-file (format: end of docs/12). Resume rule: read `CLAUDE.md`, then thi
 Mode: **autonomous** (Saud, 2026-12-16): execute docs/12 Phase 1 → Phase 8 handover without stopping between tasks.
 
 ## Current phase / task
-Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.4b remaining part models.
+Phase 2 — Frame and motion. Next: task 2.1 ring (4 × 2040 + corner brackets, base panel, steel sheet + vinyl, feet).
 
 ## Done (with proof: test names, files)
 - 2026-12-15 Spec pack v0.1 read in full. `tools/check_params.py` (V0): ALL PASS 38/38 (still ALL PASS after every task).
@@ -27,13 +27,14 @@ Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.4b remai
 - [x] 1.1b `scripts/setup.sh` — proof: fresh `git archive` copy, `setup.sh --clean` → venv in 8 s, V0 ALL PASS, smoke tests 2 passed
 - [x] 1.2b skeleton `sim/`, `node/`, `vision/` (+ existing cad/, firmware/, tests/, out/); `cad/params.py` frozen — proof: tests/test_params.py::test_params_are_frozen, ::test_missing_key_fails_loudly_with_its_path, ::test_null_part_value_is_still_probeable; 285 passed; re-export byte-identical
 - [x] 1.3 `build_all.py` (check_params → CAD/exports → tests → report → renders; `--fast` skips renders; logs in out/reports/) — proof: `python3 build_all.py --fast` exit 0; mutation pulley_teeth 20→21 stops at check_params (76.19 steps/mm) with exit 1
-- [ ] 1.4b NEMA 17 parametric body length; models for Uno, TMC2209, optical endstop, DRV5055, endoscope, M3/M5 screws, T-nuts, heat-set inserts
-- [ ] 1.5b `tests/test_parts.py` covers the new models
+- [x] 1.4b NEMA 17 `body_len` parameter; new models: Uno, TMC2209 (`electronics.py`), DRV5055, optical endstop, endoscope, magnet (`sensors.py`), M3 × 6/8/10/12/16/20 + M5 × 8/10/12 screws, M3/M5 T-nuts, M3 insert (`fasteners.py`); `hole_xyd()` probe helper
+- [x] 1.5b proof: `python3 build_all.py --fast` → **338/338 features within 0.01 mm**, **391 tests passed** (incl. test_nema17_body_length_is_parametric, test_rails_and_extrusions_take_any_length). Mutations: endstop gap +0.1 → 1 row; screw heads +0.05 r → 9 head-dia rows; Uno holes +0.1 x → 4 rows; all restored
+- **Phase 1 DONE vs docs/12 (2026-12-16).**
 
 ## Next 3 tasks
-1. 1.4b remaining part models
-2. Phase 2.1 ring
-3. Phase 2.2 rails + carriages at any pose
+1. 2.1 ring + base + bed sheet + feet
+2. 2.2 Y rails, X beam + rail, carriages at any (x, y)
+3. 2.3 X-joints with stacked idlers
 
 ## Open MEASURE placeholders
 Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the build). Per model (placeholder used, flagged):
@@ -45,7 +46,8 @@ Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the
 - t8_nut: body_d, flange_d, flange_t, hole_d, hole_pcd, length · coupler_5_8: bore_depth, d, length
 - camera_module3_wide: hole_positions (not on the official drawing), lens_center_y
 - raspberry_pi4: pcb_t (1.6 placeholder) · magnet: d, t · psu: size
-- Not in docs/02 at all (null): DRV5055 thickness, Uno hole Ø, endstop, endoscope length
+- Sourced placeholders (public listings, docs/02 notes): DRV5055 thickness 1.52; Uno hole Ø3.2 + board 1.6; TMC2209 board 1.5 + heatsink 9×9×12; endstop PCB 33×20, TCST2103 body 24.5×6.3×10.8, gap 3.1, slot 7 deep, tab holes Ø3.3 on 19; T-nut 10×9×4.5 with 6×1.5 tongue; insert OD = hole 4.2
+- **Unsourced**: endoscope tip length 40 (docs/11 Q17)
 
 ## Saud must run (sudo/dnf commands)
 (none yet — Blender is already at /usr/bin/blender; ImageMagick + Inkscape present)
@@ -60,4 +62,8 @@ Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the
 - Pi 4 component stack carried as `refs["component_top"]` (Z 16.0), not geometry; overhang past the edge is Q16.
 - SVG previews rotate the shape 180° about the view axis: OpenCascade draws +Z downward for this projection.
 - Params are frozen read-only mappings (lists → tuples), not per-section dataclasses: same guarantee docs/12 asks for (immutable, missing key fails loudly with its YAML path) without repeating every YAML key in code, and the Phase 1 dict access stays.
+- Parts docs/02 lists without numbers (endstop, TMC2209 height, DRV5055 thickness, Uno holes, T-nuts, inserts): placeholders taken from the maker's datasheet or a common listing, cited in docs/02, flagged MEASURE — a cited number beats an invented one, and build_all.py regenerates after measuring.
+- Screw heads: ISO 4762 (M3 Ø5.5 × 3, M5 Ø8.5 × 5) — a standard, not a placeholder.
+- Extrusion slot: opening 6.2 and depth 6.1 are exact (datasheet); the inner T-cavity has no source, so it isn't modelled (lip_t MEASURE). T-nuts and screw tips are checked against the slot depth instead.
+- Sensors split into `cad/parts/sensors.py` (magnet moved there): one module per family.
 - STEP header timestamp pinned to 1970-01-01: unchanged geometry → byte-identical files.

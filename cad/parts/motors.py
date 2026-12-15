@@ -10,12 +10,14 @@ from cad.model import Model, Row, boundary
 from cad.params import part
 
 
-def make_motor(p, name: str) -> Model:
+def make_motor(p, name: str, body_len: float | None = None) -> Model:
+    """body_len overrides docs/02 (any NEMA 17 stack length); the name then carries it."""
     m = part(p, name)
+    length = m["body_len"] if body_len is None else body_len
     face, pitch, r = m["face"], m["hole_pitch"], m["shaft_d"] / 2
     boss_h, shaft_len, flat = m["boss_h"], m["shaft_len"], m["shaft_flat_depth"]
     xy = cq.Workplane("XY")
-    body = xy.rect(face, face).extrude(-m["body_len"])
+    body = xy.rect(face, face).extrude(-length)
     boss = xy.circle(m["boss_d"] / 2).extrude(boss_h)
     shaft = xy.circle(r).extrude(shaft_len)
     holes = (xy.rect(pitch, pitch, forConstruction=True).vertices()
@@ -23,13 +25,13 @@ def make_motor(p, name: str) -> Model:
     d_flat = (cq.Workplane("XY").workplane(offset=boss_h)          # flat only above the boss
               .center(r - flat + (flat + 1) / 2, 0).rect(flat + 1, 2 * r + 2).extrude(shaft_len - boss_h))
     return Model(
-        name=name,
+        name=name if body_len is None else f"{name}_{length:g}",
         shape=body.union(boss).union(shaft).cut(holes).cut(d_flat),
         material="steel / aluminium",
         purchased=True,
         mass_kg=None,                                  # not in docs/02: weigh it
         measure=m.measure,
-        refs={"face_center": (0, 0, 0), "shaft_tip": (0, 0, shaft_len)},
+        refs={"face_center": (0, 0, 0), "shaft_tip": (0, 0, shaft_len), "body_bottom": (0, 0, -length)},
     )
 
 
