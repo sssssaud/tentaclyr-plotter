@@ -12,8 +12,11 @@ The handwriting AI comes later. This project is the machine.
 
 ## Directory map
 ```
-CLAUDE.md, README.md, PROMPT_FOR_CLAUDE_CODE.md, STATUS.md (create)
-docs/       00 decisions … 11 open questions (the spec)
+CLAUDE.md, README.md, PROMPT_FOR_CLAUDE_CODE.md, STATUS.md (live progress), HANDOVER.md (end of Phase 7)
+docs/       00 decisions … 12 execution plan (the spec)
+build_all.py  one command: checks → CAD → exports → tests → reports → renders   (to create)
+node/       machine node: job runner, G-code streamer, FluidNC emulator, safety, web UI (to create)
+vision/     calibration, paper finding, lines, forms, ink checks, synthetic data   (to create)
 params/     machine.yaml, media.yaml, parts.yaml (single source of truth; parts.yaml = docs/02 numbers)
 tools/      check_params.py (must print ALL PASS)
 firmware/   fluidnc_config_TEMPLATE.yaml
@@ -38,7 +41,10 @@ blender -b -P sim/blender/render_<name>.py
 ```
 
 ## Working rules
-- **Plan first.** For each phase: plan → Saud confirms → build → test → commit. One subsystem at a time.
+- **Autonomous mode.** Execute `docs/12_execution_plan.md` from Phase 1 to Phase 7 without stopping for approval. For each task: short plan in STATUS.md → build → test → commit → push → next.
+- **Only stop for:** a sudo/dnf install (write the command under "Saud must run" and keep working on other tasks), a contradiction in the spec you can't resolve safely, or the Phase 8 handover.
+  Small design decisions are yours: choose the option that best meets the requirements, then log it with the reason under "Decisions made" in STATUS.md.
+- **Resume rule.** At the start of every session, and after any context reset, read `CLAUDE.md`, then `STATUS.md`, then continue the next task. Never redo finished work.
 - **No magic numbers.** Dimensions come from params or the purchased-part tables in docs/02. Add new ones to machine.yaml with a comment, then re-run the checks.
 - **Never guess a dimension.** Unknown → add to docs/11 and use a clearly flagged placeholder.
 - **Prove it.** Every claim ("fits", "clears", "works") is backed by a check, test or render, never "should work".
@@ -48,7 +54,7 @@ blender -b -P sim/blender/render_<name>.py
 - Keep code minimal and modular: one function per part, no unused abstractions.
 
 ## Current status
-- Done: spec pack v0.1 (decisions, params, part dimensions, layout, toolhead, electronics, vision intent, CAD rules, sim plan, tests, roadmap). check_params ALL PASS.
-- Done: Phase 1 (2026-12-15): .venv CadQuery stack, `params/parts.yaml`, 21 purchased-part models in `cad/parts/`, `cad/export.py` → 253/253 features within 0.01 mm, 282 tests. Details in STATUS.md.
-- Next: Phase 2 (frame + motion CAD) after Saud's OK; Phase 0 measurements (docs/11) run in parallel.
-- Blockers: Q1 board identity (pin plan only), Q2 motor measurements, Q3 print-service limits, Q12 belt-line X positions (motor mounts, Phase 2), Q10/Q11 flexure force vs pen-lift time (Phase 3).
+Live status is in `STATUS.md`. Summary at pack time:
+- Done: spec pack v0.2 merged (2026-12-16) on top of the finished v0.1 Phase 1 (21 part models, 253/253 features within 0.01 mm).
+- Next: close the Phase 1 gaps against docs/12 (setup.sh, skeleton, frozen params, build_all.py, remaining part models), then Phase 2.
+- Not blockers for Phases 1–7: Saud's measurements (use flagged placeholders) and board identity (pins stay TBD).

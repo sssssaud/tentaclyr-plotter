@@ -1,39 +1,62 @@
 # STATUS — TENTACLYR Plotter Mk1
 
-Session save-file. Re-read at session start; update + commit after each meaningful step.
+Live save-file (format: end of docs/12). Resume rule: read `CLAUDE.md`, then this file, then continue the next task. Never redo finished work.
+Mode: **autonomous** (Saud, 2026-12-16): execute docs/12 Phase 1 → Phase 8 handover without stopping between tasks.
 
-## Now
-Phase 1 DONE (2026-12-15). Next: Phase 2 (frame + motion CAD) — waiting for Saud's OK. docs/11 Q12 (belt-line X positions → motor mounts) needs a decision early in Phase 2.
+## Current phase / task
+Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.1b `scripts/setup.sh`.
 
-## Done
-- 2026-12-15 Spec pack v0.1 unzipped and read in full. V0 `tools/check_params.py`: ALL PASS (38/38).
-- 2026-12-15 Spec review: 5 inconsistencies found and logged with their arithmetic as docs/11 Q10–Q14.
-- 2026-12-15 Decisions (Saud): purchased-part data goes in `params/parts.yaml` (option A); project lives at `~/Desktop/Projects/tentaclyr-plotter`; public repo `sssssaud/tentaclyr-plotter`.
+## Done (with proof: test names, files)
+- 2026-12-15 Spec pack v0.1 read in full. `tools/check_params.py` (V0): ALL PASS 38/38 (still ALL PASS after every task).
+- 2026-12-15 Spec review: 5 inconsistencies logged with arithmetic → docs/11 Q10–Q14 (later Q15, Q16).
+- 2026-12-15 Repo public: github.com/sssssaud/tentaclyr-plotter (first commit `288b2b3`).
+- 2026-12-15 1.1 Environment: `.venv` CPython 3.12.13 via uv; `requirements.txt` pinned + commented (cadquery 2.8.0 / OCP 7.9.3.1.1, pyyaml 6.0.5, numpy 2.5.5, trimesh 5.2.5, manifold3d 4.0.0, pytest 9.2.0). Proof: `tests/test_env_smoke.py` (cube STEP/STL round trip = 1000 mm³ exact, manifold intersection = 500 mm³).
+- 2026-12-15 1.2 `params/parts.yaml` (every docs/02 number, same units) + `cad/params.py` (one loader; `part()` merges `base:`; null → ValueError). Proof: `tests/test_params.py` (transcription test: every non-MEASURE number appears in its docs/02 section; null raises; pancake inherits flange). V0 output byte-identical after moving `parts:` out of machine.yaml.
+- 2026-12-15 1.4 Purchased-part models in `cad/parts/` (21 models), each with `refs` (named points) and a `measure` list:
+  - `extrusion.py` 2040 × 600/570, 2020 × 600 (P8, slot opening 6.2 / depth 6.1 from the haluminium datasheet)
+  - `motors.py` NEMA 17 + pancake (P1, P2)
+  - `rails.py` MGN12 rail 450/550 + MGN12H, MGN7 rail 100 + MGN7H (P3, P4)
+  - `belt_drive.py` 20T pulley, toothed + smooth idler (clearance envelopes), GT2 belt sample (P5–P7)
+  - `z_drive.py` T8 screw, brass nut, 5→8 coupler (P10, P11)
+  - `electronics.py` Camera Module 3 Wide (product brief p.4), Pi 4 (official drawing RP-008343), magnet, LRS-150-24 box (P9, P13, P15, P20)
+- 2026-12-15 1.5 Proof: `tests/test_parts.py` — every model `isValid()`, every probed feature within 0.01 mm. Features are measured off the solid (`cad/model.py: boundary()` bisection on `isInside`, 1e-4 mm), not read back from params. `python3 cad/export.py` → **253/253 features within 0.01 mm**, STEP + iso SVG per model in `out/`. pytest: 282 passed. One deliberate mutation per module failed exactly the predicted rows (W 27→28; side slots +0.05; hole square +0.1; thread depth +0.05; groove +0.05; nut PCD ×1.01; Pi fillet +0.1), each restored byte-for-byte.
+- 2026-12-15 STEP header timestamp pinned in `cad/export.py`: two exports are byte-identical (clean git diffs).
+- 2026-12-16 Spec pack v0.2 merged: docs/10, docs/12, PROMPT, README copied; CLAUDE.md = v0.2 rules + parts.yaml lines; machine.yaml version 0.2.0 (its only change).
 
-## Phase 1 steps
-- [x] 1.0 repo: .gitignore, STATUS.md, docs/11 Q10–Q14, git init, first commit, GitHub push
-- [x] 1.1 env: uv venv (Python 3.12) + CadQuery stack; smoke test cube → STEP/STL → trimesh volume 1000
-- [x] 1.2 `params/parts.yaml` + `cad/params.py`; V0 still 38 PASS
-- [x] 1.3 extrusions 2040 / 2020 (P8)
-- [x] 1.4 NEMA 17 + pancake (P1, P2)
-- [x] 1.5 MGN12H / MGN7H + rails (P3, P4)
-- [x] 1.6 GT2 belt, 20T pulley, idlers (P5–P7)
-- [x] 1.7 T8 screw, nut, coupler (P10, P11)
-- [x] 1.8 electronics + sensors: camera (P9), magnet (P13), Pi 4 (P15), PSU (P20) modelled. Skipped until a dimension exists: P12 thickness, P14 raw stock, P16 hole Ø/thickness (Q16), P17 (Q1), P18 height, P19, P21 length
-- [x] Phase 1 gate: V0 ALL PASS · pytest 282 passed · 253/253 features within 0.01 mm · 21/21 models have STEP + preview · 51 MEASURE rows printed by `cad/export.py`
+## Phase 1 gaps vs docs/12 (do these first)
+- [ ] 1.1b `scripts/setup.sh` (uv venv + pinned install, no sudo)
+- [ ] 1.2b skeleton: `sim/`, `node/`, `vision/` packages; `cad/params.py` → frozen, loud on missing keys
+- [ ] 1.3 `build_all.py` (check_params → CAD/exports → tests → reports → renders; `--fast`)
+- [ ] 1.4b NEMA 17 parametric body length; models for Uno, TMC2209, optical endstop, DRV5055, endoscope, M3/M5 screws, T-nuts, heat-set inserts
+- [ ] 1.5b `tests/test_parts.py` covers the new models
 
-## Blockers
-- None for Phase 1. Phase 0 measurements (docs/11 Q1–Q9) are Saud's.
+## Next 3 tasks
+1. 1.1b `scripts/setup.sh`
+2. 1.2b skeleton + frozen params
+3. 1.3 `build_all.py`
 
-## Verified facts
-- 2026-12-15: step 1.8 — Pi 4 board from the official drawing RP-008343 (85 x 56, r 3.0, 4 x Ø2.7 on 58 x 49 at 3.5 from the edges; parts up to Z 16.0 carried as refs, not geometry); camera from the CM3 product brief p.4 (PCB 1.12, lens block 10.8 square, 12.4 envelope); magnet and PSU as MEASURE boxes. 28 features within 0.01 mm (253/253 total). Mutation (Pi corner fillet +0.1) failed exactly the 1 corner-radius row. Pi board thickness 1.6 is a placeholder (Q16).
-- 2026-12-15: step 1.7 — T8 screw (Ø8 x 100, no threads), brass nut (flange, 4 holes on PCD 16), 5->8 coupler (bores split at half length, placeholder). 20 features within 0.01 mm (225/225 total). Mutation (nut holes 1% out) failed exactly the 4 PCD rows. Screw length 100 still conflicts with the toolhead envelope (docs/11 Q13).
-- 2026-12-15: step 1.6 — pulley + toothed/smooth idlers as clearance envelopes (flange OD cylinder, belt-width groove to tip/contact Ø, centred placeholder); hub/flange split and set screws not in docs/02. Pitch Ø kept as refs['pitch_point']. Belt = 100 mm sample strip (paths swept in Phase 2/5). 24 features within 0.01 mm (205/205 total). Mutation (groove +0.05 up) failed exactly the 3 groove-centre rows.
-- 2026-12-15: step 1.5 — MGN12H/MGNR12R (450, 550) + MGN7H/MGN7 rail (100). 71 probed features within 0.01 mm (181/181 total). Mutation (thread holes +0.05 deep) failed exactly the 8 thread-depth rows. Spec gap: E=10 can't be symmetric on 450/550 rails (430/25 not whole) -> symmetric E=12.5, MEASURE; MGN7 E not given (source page 403) -> largest symmetric pattern with E >= counterbore radius = 5, MEASURE. Ball grooves, seals, running clearance not modelled.
-- 2026-12-15: step 1.4 — NEMA 17 + pancake (face z=0, shaft +Z, flat +X). 48 probed features within 0.01 mm (110/110 total). Mutation (hole square +0.1 in X) failed exactly the 8 hole-centre-x rows. Mass unknown (weigh). SVG previews now rotated 180° about the view axis: OCC drew +Z down for every iso direction tried.
-- 2026-12-15: step 1.3 — extrusions modelled from docs/02 P8 + the linked haluminium datasheet (slot opening 6.2, depth 6.1). `cad/export.py`: 62/62 probed features within 0.01 mm (max |delta| 0.0001 = probe resolution); STEP + SVG in out/. Mutation (side slots +0.05) failed exactly the 10 side-slot opening rows. Slot T-cavity/inner hollows not modelled (no source); mass from datasheet kg/m. Vendor conflict logged: datasheet centre hole φ5 vs our Ø4.2 for M5 taps (docs/11 Q15).
-- 2026-12-15: step 1.2 — `params/parts.yaml` holds every docs/02 number (same units); machine.yaml `parts:` removed, check_params reads parts.yaml and derives the 20T pitch Ø = teeth x pitch / pi. V0 output byte-identical before/after (40 lines). `pytest -q`: 8 passed; mutation test (MGN12H W 27 -> 28) caught by 2 tests.
-- Not in docs/02, so `null` until sourced/measured: MGN7 rail end distance, Camera Module 3 hole positions (official drawing doesn't dimension them), DRV5055 thickness, Uno hole Ø, endstop (all), endoscope length. Placeholders take the worst-case end of docs/02 ranges.
-- 2026-12-15: repo public at github.com/sssssaud/tentaclyr-plotter, first commit `288b2b3`.
-- 2026-12-15: .venv = CPython 3.12.13, cadquery 2.8.0 (OCP 7.9.3.1.1), manifold3d 4.0.0, trimesh 5.2.5, numpy 2.5.5. `pytest -q`: 2 passed (cube STEP/STL round trip = 1000 mm³ exact, manifold intersection = 500 mm³). V0 ALL PASS in the venv.
-- 2026-12-15: check_params 38/38 PASS on the unmodified spec pack.
+## Open MEASURE placeholders
+Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the build). Per model (placeholder used, flagged):
+- ext2040 / ext2020: lip_t (slot lip thickness, T-cavity not modelled)
+- nema17, nema17_pancake: body_len, corner_chamfer, shaft_flat_depth, shaft_flat_len, shaft_len
+- mgn12 rails: end (E = 12.5 symmetric; docs/02 says 10, impossible symmetric on 450/550 at pitch 25)
+- mgn7 rail: end (5 = counterbore radius rule); mgn12h, mgn7h: L
+- gt2_pulley_20t: flange_od, length · idlers: flange_od, width (+ contact_od smooth) · belt: thickness
+- t8_nut: body_d, flange_d, flange_t, hole_d, hole_pcd, length · coupler_5_8: bore_depth, d, length
+- camera_module3_wide: hole_positions (not on the official drawing), lens_center_y
+- raspberry_pi4: pcb_t (1.6 placeholder) · magnet: d, t · psu: size
+- Not in docs/02 at all (null): DRV5055 thickness, Uno hole Ø, endstop, endoscope length
+
+## Saud must run (sudo/dnf commands)
+(none yet — Blender is already at /usr/bin/blender; ImageMagick + Inkscape present)
+
+## Decisions made during the build (with reason)
+- Purchased-part numbers live in `params/parts.yaml`, not machine.yaml (Saud chose option A, 2026-12-15): one machine-readable copy of docs/02, transcription-tested.
+- Project folder `~/Desktop/Projects/tentaclyr-plotter`, public repo `sssssaud/tentaclyr-plotter` (Saud, 2026-12-15).
+- Feature checks probe the real solid (bisection), not the params: a wrong CAD operation can't pass by echoing its input.
+- Rail end distance: symmetric E = 12.5 on 450/550 rails (docs/02 E = 10 can't be symmetric at pitch 25); MGN7 E = largest symmetric pattern with E ≥ counterbore radius. Both MEASURE.
+- Pulleys/idlers modelled as clearance envelopes (flange OD with a belt-width groove): docs/02 gives no hub/flange split; an envelope is never smaller than the real part, so clearance checks stay safe. Belt maths uses the pitch circle (Dp = 20 × 2 / π = 12.73).
+- Camera lens block runs to the 12.4 envelope (real lens is lower): clearance-safe.
+- Pi 4 component stack carried as `refs["component_top"]` (Z 16.0), not geometry; overhang past the edge is Q16.
+- SVG previews rotate the shape 180° about the view axis: OpenCascade draws +Z downward for this projection.
+- STEP header timestamp pinned to 1970-01-01: unchanged geometry → byte-identical files.
