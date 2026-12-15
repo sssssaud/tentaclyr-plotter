@@ -3,7 +3,7 @@
 Session save-file. Re-read at session start; update + commit after each meaningful step.
 
 ## Now
-Phase 1 (environment + exact purchased-part models) — next: step 1.7, T8 screw, nut, coupler.
+Phase 1 (environment + exact purchased-part models) — next: step 1.8, electronics + sensors.
 
 ## Done
 - 2026-12-15 Spec pack v0.1 unzipped and read in full. V0 `tools/check_params.py`: ALL PASS (38/38).
@@ -18,13 +18,14 @@ Phase 1 (environment + exact purchased-part models) — next: step 1.7, T8 screw
 - [x] 1.4 NEMA 17 + pancake (P1, P2)
 - [x] 1.5 MGN12H / MGN7H + rails (P3, P4)
 - [x] 1.6 GT2 belt, 20T pulley, idlers (P5–P7)
-- [ ] 1.7 T8 screw, nut, coupler (P10, P11)
+- [x] 1.7 T8 screw, nut, coupler (P10, P11)
 - [ ] 1.8 electronics + sensors (P9, P12, P13, P15, P16, P18–P21); P17 skipped until Q1
 
 ## Blockers
 - None for Phase 1. Phase 0 measurements (docs/11 Q1–Q9) are Saud's.
 
 ## Verified facts
+- 2026-12-15: step 1.7 — T8 screw (Ø8 x 100, no threads), brass nut (flange, 4 holes on PCD 16), 5->8 coupler (bores split at half length, placeholder). 20 features within 0.01 mm (225/225 total). Mutation (nut holes 1% out) failed exactly the 4 PCD rows. Screw length 100 still conflicts with the toolhead envelope (docs/11 Q13).
 - 2026-12-15: step 1.6 — pulley + toothed/smooth idlers as clearance envelopes (flange OD cylinder, belt-width groove to tip/contact Ø, centred placeholder); hub/flange split and set screws not in docs/02. Pitch Ø kept as refs['pitch_point']. Belt = 100 mm sample strip (paths swept in Phase 2/5). 24 features within 0.01 mm (205/205 total). Mutation (groove +0.05 up) failed exactly the 3 groove-centre rows.
 - 2026-12-15: step 1.5 — MGN12H/MGNR12R (450, 550) + MGN7H/MGN7 rail (100). 71 probed features within 0.01 mm (181/181 total). Mutation (thread holes +0.05 deep) failed exactly the 8 thread-depth rows. Spec gap: E=10 can't be symmetric on 450/550 rails (430/25 not whole) -> symmetric E=12.5, MEASURE; MGN7 E not given (source page 403) -> largest symmetric pattern with E >= counterbore radius = 5, MEASURE. Ball grooves, seals, running clearance not modelled.
 - 2026-12-15: step 1.4 — NEMA 17 + pancake (face z=0, shaft +Z, flat +X). 48 probed features within 0.01 mm (110/110 total). Mutation (hole square +0.1 in X) failed exactly the 8 hole-centre-x rows. Mass unknown (weigh). SVG previews now rotated 180° about the view axis: OCC drew +Z down for every iso direction tried.
