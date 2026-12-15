@@ -47,6 +47,7 @@ Rail MGNR12R:
 | Mass | 0.65 kg/m |
 
 Sources: [HIWIN MGN/MGW catalogue 2023 (Table 3.79)](https://damencnc.com/userdata/file/3455-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf), [clone data sheet (block length 47.6, rail D 6 / h 4.5 / d 3.5, P 25, E 10)](https://www.lily-bearing.com/products/mgn12h2r145z0cm/).
+End distance note: 450 − 2 × 10 = 430 is not a whole number of 25 mm pitches, so E = 10 can't be symmetric on these rails. Symmetric ends give **E = 12.5** on both the 450 and 550 rails; E = 10 at one end leaves 15 at the other. It depends on the seller's cut: **MEASURE** (Q9).
 Rail-to-extrusion fixing: M3 screws into **M3 T-nuts for 20-series 6 mm slot**, centred on the extrusion face.
 
 ## P4. MGN7H linear guide (BUY: 1 × 100 mm rail + block, Z axis on the toolhead)

@@ -47,6 +47,7 @@ mgn12h:                            # HIWIN MGN12H block (buy 3: 2 Y + 1 X)
   W: 27                            # block width
   B: 20                            # 4 x M3 hole pattern, across
   C: 20                            # 4 x M3 hole pattern, along
+  hole_d: 3.0                      # M3, modelled at its nominal Ø
   thread_depth: 3.5                # screws must not engage more (V8)
   L1: 32.4                         # steel body
   L: 47.6                          # HIWIN 45.4 with seals, clones up to 47.6 -> worst case until measured
@@ -61,8 +62,9 @@ mgn12_rail:                        # MGNR12R (lengths are in machine.yaml)
   cbore_h: 4.5
   hole_d: 3.5                      # M3 x 8 screws into M3 T-nuts
   pitch: 25
-  end: 10                          # E, symmetric
+  end: 10                          # E minimum; symmetric ends on 450/550 give 12.5 (see docs/02 P3)
   mass_kg_per_m: 0.65
+  measure: [end]                   # real E depends on where the seller cuts
 
 mgn7h:                             # Z axis block on the toolhead (buy 1)
   doc: P4
@@ -72,6 +74,7 @@ mgn7h:                             # Z axis block on the toolhead (buy 1)
   W: 17
   B: 12                            # 4 x M2
   C: 13
+  hole_d: 2.0                      # M2, modelled at its nominal Ø
   thread_depth: 2.5
   L: 30.8
   mass_kg: 0.012
@@ -86,7 +89,8 @@ mgn7_rail:
   hole_d: 2.4                      # M2 x 6
   pitch: 15
   length: 100
-  end: null                        # not given; symmetric like P3 until measured
+  end: null                        # not given: model uses the largest symmetric pattern whose
+                                   # counterbores stay inside the rail (E >= cbore radius)
   measure: [end]
 
 gt2_belt:                          # 6 mm, genuine Gates 2GT or LDO (pitch/width: machine.yaml)
