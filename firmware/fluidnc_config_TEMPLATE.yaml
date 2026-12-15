@@ -1,0 +1,91 @@
+# TENTACLYR Mk1 — FluidNC starting config (TEMPLATE)
+# Pins are TBD until the controller board is identified (docs/11, Q1).
+# Numbers match params/machine.yaml. Check syntax against the FluidNC wiki for your firmware version before flashing.
+# Test order: Z alone -> X/Y jog at low speed -> homing -> probe.
+
+name: TENTACLYR Mk1
+board: TBD
+
+kinematics:
+  corexy:
+
+stepping:
+  engine: RMT
+  idle_ms: 255            # keep motors enabled (Z must not drop the pen)
+  pulse_us: 4
+  dir_delay_us: 1
+  disable_delay_us: 0
+
+axes:
+  shared_stepper_disable_pin: TBD
+
+  x:
+    steps_per_mm: 80
+    max_rate_mm_per_min: 9000
+    acceleration_mm_per_sec2: 3000
+    max_travel_mm: 460
+    soft_limits: true
+    homing:
+      cycle: 3
+      positive_direction: false
+      mpos_mm: 0
+      feed_mm_per_min: 300
+      seek_mm_per_min: 3000
+      settle_ms: 250
+    motor0:
+      limit_neg_pin: TBD
+      hard_limits: false
+      pulloff_mm: 2
+      stepstick:
+        step_pin: TBD
+        direction_pin: TBD
+
+  y:
+    steps_per_mm: 80
+    max_rate_mm_per_min: 9000
+    acceleration_mm_per_sec2: 3000
+    max_travel_mm: 360
+    soft_limits: true
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos_mm: 0
+      feed_mm_per_min: 300
+      seek_mm_per_min: 3000
+      settle_ms: 250
+    motor0:
+      limit_neg_pin: TBD
+      hard_limits: false
+      pulloff_mm: 2
+      stepstick:
+        step_pin: TBD
+        direction_pin: TBD
+
+  z:
+    steps_per_mm: 400
+    max_rate_mm_per_min: 4800
+    acceleration_mm_per_sec2: 4000
+    max_travel_mm: 45
+    soft_limits: true
+    homing:
+      cycle: 1
+      positive_direction: true
+      mpos_mm: 45
+      feed_mm_per_min: 200
+      seek_mm_per_min: 1500
+      settle_ms: 250
+    motor0:
+      limit_pos_pin: TBD
+      hard_limits: false
+      pulloff_mm: 2
+      stepstick:
+        step_pin: TBD
+        direction_pin: TBD
+
+probe:
+  pin: TBD          # active low from the sense board, e.g. gpio.NN:low
+  check_mode_start: true
+
+control:
+  feed_hold_pin: TBD
+  reset_pin: TBD

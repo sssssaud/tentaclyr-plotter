@@ -1,0 +1,28 @@
+# STATUS — TENTACLYR Plotter Mk1
+
+Session save-file. Re-read at session start; update + commit after each meaningful step.
+
+## Now
+Phase 1 (environment + exact purchased-part models) — step 1.0, repo setup.
+
+## Done
+- 2026-12-15 Spec pack v0.1 unzipped and read in full. V0 `tools/check_params.py`: ALL PASS (38/38).
+- 2026-12-15 Spec review: 5 inconsistencies found and logged with their arithmetic as docs/11 Q10–Q14.
+- 2026-12-15 Decisions (Saud): purchased-part data goes in `params/parts.yaml` (option A); project lives at `~/Desktop/Projects/tentaclyr-plotter`; public repo `sssssaud/tentaclyr-plotter`.
+
+## Phase 1 steps
+- [ ] 1.0 repo: .gitignore, STATUS.md, docs/11 Q10–Q14, git init, first commit, GitHub push
+- [ ] 1.1 env: uv venv (Python 3.12) + CadQuery stack; smoke test cube → STEP/STL → trimesh volume 1000
+- [ ] 1.2 `params/parts.yaml` + `cad/params.py`; V0 still 38 PASS
+- [ ] 1.3 extrusions 2040 / 2020 (P8)
+- [ ] 1.4 NEMA 17 + pancake (P1, P2)
+- [ ] 1.5 MGN12H / MGN7H + rails (P3, P4)
+- [ ] 1.6 GT2 belt, 20T pulley, idlers (P5–P7)
+- [ ] 1.7 T8 screw, nut, coupler (P10, P11)
+- [ ] 1.8 electronics + sensors (P9, P12, P13, P15, P16, P18–P21); P17 skipped until Q1
+
+## Blockers
+- None for Phase 1. Phase 0 measurements (docs/11 Q1–Q9) are Saud's.
+
+## Verified facts
+- 2026-12-15: check_params 38/38 PASS on the unmodified spec pack.

@@ -1,0 +1,134 @@
+# TENTACLYR Plotter Mk1 — single source of truth for every machine dimension.
+# Units: mm, degrees, grams, seconds.
+#
+# RULES
+#  1. CAD, simulation and firmware config READ from this file. No magic numbers in code.
+#  2. After changing any value, run:  python3 tools/check_params.py   (must print ALL PASS)
+#  3. Tags:  # anchor = locked decision, change only with Saud's OK
+#            # start  = starting value, CAD phase may refine it (then re-run the checks)
+#            # MEASURE = must be replaced with Saud's caliper measurement (see docs/11_open_questions.md)
+
+meta:
+  name: TENTACLYR Plotter Mk1
+  version: 0.1.0
+
+coordinates:
+  # Right-handed. X = left->right, Y = front->back, Z = up.
+  # Machine origin (0,0) = pen tip at home = front-left corner of travel.
+  # Z = 0 is the finished bed surface, defined by probing (not by CAD stack-up).
+  home: {x: 0, y: 0}
+
+travel:                     # pen-tip travel, anchor
+  x: 460
+  y: 360
+  z: 45                     # pen tip from bed (0) up to 45
+
+zones:                      # machine coordinates, anchor
+  paper:         {x0: 15, x1: 445, y0: 40, y1: 350}   # 430 x 310 -> A3 fits landscape
+  priming_strip: {x0: 15, x1: 200, y0: 6,  y1: 30}    # scribble area to revive a dry pen
+  marker_band: 18                                       # ArUco markers sit in this band around the paper zone
+
+motion:
+  kinematics: corexy_stacked        # anchor: two belts on two planes, no belt crossing
+  motor_step_angle_deg: 1.8         # MEASURE/confirm from motor label (Q2)
+  microsteps: 16
+  pulley_teeth: 20
+  belt_pitch: 2.0
+  z_lead_mm: 8                      # T8 lead screw, lead 8 (4-start)
+  max_speed_xy: 150                 # mm/s (human writing is ~20-60)
+  max_accel_xy: 3000                # mm/s^2, start
+  max_speed_z: 80                   # 600 rpm on a lead-8 screw
+  max_accel_z: 4000                 # needed for <80 ms pen lifts (check 18)
+  pen_lift_mm: 1.5                  # typical lift between strokes
+  motor_holding_torque_nm: 0.30     # conservative NEMA 17 figure, confirm (Q2)
+
+frame:
+  ring_profile: "2040, 6 mm slot, standing on edge (40 tall, 20 wide)"   # anchor
+  ring_outer: {x0: -75, x1: 535, y0: -60, y1: 540}                         # start
+  ring_wall: 20
+  ring_height: 40                   # ring occupies z 0..40
+  side_beam_length: 600             # = ring_outer y1 - y0
+  front_rear_beam_length: 570       # fits between the side beams
+
+  y_rails:
+    type: MGN12H                    # anchor
+    length: 450
+    x_center: [-65, 525]            # centred on the side beams
+    y0: 8                           # rail spans y 8..458
+    mount_z: 40                     # rail sits on top of the ring
+
+  x_beam:
+    profile: "2020, 6 mm slot"
+    length: 600
+    x0: -70                         # spans x -70..530
+    z0: 59                          # beam bottom; X-joint plates occupy z 53..59
+
+  x_rail:
+    type: MGN12H                    # anchor
+    length: 550
+    x0: -45                         # spans x -45..505
+    face: front                     # rail on the X beam's front face
+
+  pen_offset_from_beam_center_y: -53    # pen axis is 53 mm in front of X-beam centre (start)
+  joint_half_width_x: 22                # X-joint envelope half width around the Y-rail centre (start)
+  joint_half_depth_y: 25                # X-joint envelope half depth around the Y-carriage centre (start)
+  belt_planes_z: {B: 90, A: 100}        # belt centre-line heights (start)
+  belt_width: 6
+  motor_pulley_y: 480                   # rear motor shaft centres (start)
+  front_idler_y: 0                      # front idler centres (start)
+
+parts:                                   # purchased-part dimensions used by checks (see docs/02)
+  mgn12h_block_len_max: 47.6             # HIWIN 45.4, clones up to 47.6 -> MEASURE yours
+  mgn12h_block_width: 27
+  mgn12h_assembly_height: 13
+  gt2_20t_pitch_diameter: 12.732
+  idler_flange_radius: 9.0               # MEASURE (18 mm OD typical)
+  ext2020_second_moment_mm4: 7200        # 0.72 cm^4
+  aluminium_E_mpa: 69000
+
+toolhead:
+  fixed_body:                     # envelope relative to pen axis (start)
+    x: [-35, 35]
+    y: [-25, 60]
+    z_min_abs: 50                 # lowest fixed point above the bed
+    z_top_abs: 165                # top of Z motor cover
+  moving_low:                     # parts that move with the pen (clamp, flexure, nib camera), relative to pen tip
+    x: [-25, 25]
+    y: [-30, 20]
+    z_above_tip: [8, 60]
+  mass_budget_g: 450
+  float_stroke: 4                 # flexure travel
+  float_stiffness_gf_per_mm: 50
+  contact_threshold_gf: 5
+  write_force_gf: [30, 150]
+  pen_diameter_range: [7, 16]
+
+y_moving_mass_g:                  # for torque check (start)
+  x_beam: 300
+  x_rail: 360
+  joints: 120
+  toolhead: 450
+
+media:
+  max_object_height: 30           # tallest thing on the bed incl. notebook coil (MEASURE your notebooks)
+  safe_clearance: 5
+
+camera_overhead:
+  model: Raspberry Pi Camera Module 3 Wide
+  hfov_deg: 102                   # from the official sensor-assembly brief
+  vfov_deg: 67
+  sensor_px: [4608, 2592]
+  position: {x: 230, y: 180, z: 320}    # lens centre, looking straight down (start)
+  min_px_per_mm: 5.0
+  park_pen: {x: 230, y: 360}            # where the toolhead parks for a clean photo
+
+clearances:
+  min_moving: 5                   # moving parts vs frame
+  min_belt: 2                     # belts vs anything
+
+beam_deflection_limit_mm: 0.05
+
+printing:
+  max_part_xyz: [220, 220, 250]   # MEASURE: ask the print service (Q3)
+  default_material: PETG
+  visible_covers_material: "ASA or PETG, matte black"

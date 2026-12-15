@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets (none yet, kept ignored anyway)
+.env
+.env.*
+
+# Large generated outputs (STEP/STL/drawings/BOM are committed)
+out/video/
+out/glb/
+*.blend1
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

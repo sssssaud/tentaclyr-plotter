@@ -1,0 +1,53 @@
+# Paper and notebook catalogue. Used by the camera to classify what it sees
+# and by the planner for default margins. Sizes are width x height in portrait, mm.
+# The camera always MEASURES the real sheet; this list only names it.
+# Brands vary by a few mm, so classification tolerance is +/- 4 mm.
+
+classification_tolerance_mm: 4
+
+media:
+  - id: A3
+    size: [297, 420]
+    orientation_on_bed: landscape_only     # 420 x 297 fits the 430 x 310 paper zone
+    thickness: [0.08, 0.12]
+  - id: A4
+    size: [210, 297]
+    orientation_on_bed: any
+    thickness: [0.08, 0.12]
+  - id: A5
+    size: [148, 210]
+    orientation_on_bed: any
+    thickness: [0.08, 0.12]
+  - id: A4_drawing_sheet
+    size: [210, 297]
+    orientation_on_bed: any
+    thickness: [0.15, 0.35]                # cartridge/drawing paper is thicker
+    note: Same outline as A4; tell it apart by user choice or probed height.
+  - id: classmate_long_book
+    size: [210, 297]                       # sold as "297 x 210 mm" long book
+    orientation_on_bed: any
+    binding: stitched_or_spiral
+    thickness: [6, 18]                     # MEASURE: depends on page count
+    note: Open stitched books curve near the spine; the height map handles it.
+  - id: classmate_spiral_b5
+    size: [180, 240]                       # sold as "240 x 180 mm B5"
+    orientation_on_bed: any
+    binding: spiral
+    thickness: [6, 15]                     # MEASURE
+    coil_outer_diameter: 14                # MEASURE
+  - id: small_notebook
+    size: [155, 190]                       # e.g. 190 x 155 mm range
+    orientation_on_bed: any
+    binding: stitched_or_spiral
+    thickness: [4, 12]                     # MEASURE
+
+rules:
+  spiral_notebooks: >
+    Fold the notebook fully back around the coil so the target page lies flat on top.
+    The camera finds the coil and adds a keep-out band (default 12 mm) next to it.
+    The pen travels over the coil only at max_object_height + safe_clearance.
+  forms_and_templates: >
+    Pre-printed forms (exam forms, envelopes, cheque leaves, etc.) are handled as templates:
+    a scan of the blank form plus field boxes in a JSON file. The camera registers the
+    template to the real sheet and maps the fields into machine coordinates.
+    The machine fills text fields only. It never generates or copies signatures.
