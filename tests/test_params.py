@@ -62,3 +62,20 @@ def test_rail_block_side_offset_is_consistent(block, rail):
     """Datasheet coherence: N = (block W - rail WR) / 2."""
     parts = load()["parts"]
     assert parts[block]["N"] == (parts[block]["W"] - parts[rail]["WR"]) / 2
+
+
+def test_params_are_frozen():
+    p = load()
+    with pytest.raises(TypeError):
+        p["machine"]["motion"]["pulley_teeth"] = 16
+    assert isinstance(p["parts"]["shim"]["thickness"], tuple)
+
+
+def test_missing_key_fails_loudly_with_its_path():
+    with pytest.raises(KeyError, match=r"'no_such_key' is missing in params\.machine\.motion"):
+        load()["machine"]["motion"]["no_such_key"]
+
+
+def test_null_part_value_is_still_probeable():
+    rail = part(load(), "mgn7_rail")
+    assert "end" in rail and rail.get("end") is None

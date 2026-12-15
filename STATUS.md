@@ -4,7 +4,7 @@ Live save-file (format: end of docs/12). Resume rule: read `CLAUDE.md`, then thi
 Mode: **autonomous** (Saud, 2026-12-16): execute docs/12 Phase 1 → Phase 8 handover without stopping between tasks.
 
 ## Current phase / task
-Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.2b skeleton + frozen params.
+Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.3 `build_all.py`.
 
 ## Done (with proof: test names, files)
 - 2026-12-15 Spec pack v0.1 read in full. `tools/check_params.py` (V0): ALL PASS 38/38 (still ALL PASS after every task).
@@ -25,15 +25,15 @@ Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.2b skele
 
 ## Phase 1 gaps vs docs/12 (do these first)
 - [x] 1.1b `scripts/setup.sh` — proof: fresh `git archive` copy, `setup.sh --clean` → venv in 8 s, V0 ALL PASS, smoke tests 2 passed
-- [ ] 1.2b skeleton: `sim/`, `node/`, `vision/` packages; `cad/params.py` → frozen, loud on missing keys
+- [x] 1.2b skeleton `sim/`, `node/`, `vision/` (+ existing cad/, firmware/, tests/, out/); `cad/params.py` frozen — proof: tests/test_params.py::test_params_are_frozen, ::test_missing_key_fails_loudly_with_its_path, ::test_null_part_value_is_still_probeable; 285 passed; re-export byte-identical
 - [ ] 1.3 `build_all.py` (check_params → CAD/exports → tests → reports → renders; `--fast`)
 - [ ] 1.4b NEMA 17 parametric body length; models for Uno, TMC2209, optical endstop, DRV5055, endoscope, M3/M5 screws, T-nuts, heat-set inserts
 - [ ] 1.5b `tests/test_parts.py` covers the new models
 
 ## Next 3 tasks
-1. 1.2b skeleton + frozen params
-2. 1.3 `build_all.py`
-3. 1.4b remaining part models
+1. 1.3 `build_all.py`
+2. 1.4b remaining part models
+3. Phase 2.1 ring
 
 ## Open MEASURE placeholders
 Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the build). Per model (placeholder used, flagged):
@@ -59,4 +59,5 @@ Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the
 - Camera lens block runs to the 12.4 envelope (real lens is lower): clearance-safe.
 - Pi 4 component stack carried as `refs["component_top"]` (Z 16.0), not geometry; overhang past the edge is Q16.
 - SVG previews rotate the shape 180° about the view axis: OpenCascade draws +Z downward for this projection.
+- Params are frozen read-only mappings (lists → tuples), not per-section dataclasses: same guarantee docs/12 asks for (immutable, missing key fails loudly with its YAML path) without repeating every YAML key in code, and the Phase 1 dict access stays.
 - STEP header timestamp pinned to 1970-01-01: unchanged geometry → byte-identical files.
