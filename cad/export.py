@@ -23,7 +23,7 @@ def main() -> int:
     (ROOT / "out" / "step").mkdir(parents=True, exist_ok=True)
     (ROOT / "out" / "drawings").mkdir(parents=True, exist_ok=True)
 
-    print(f"{'part':<16} {'material':<26} {'mass kg':>8}  MEASURE")
+    print(f"{'part':<20} {'material':<26} {'mass kg':>8}  MEASURE")
     for mod in MODULES:
         for m in mod.models(p):
             cq.exporters.export(m.shape, str(ROOT / "out" / "step" / f"{m.name}.step"))
@@ -32,15 +32,15 @@ def main() -> int:
             upright = m.shape.rotate((0, 0, 0), SVG["projectionDir"], 180)
             cq.exporters.export(upright, str(ROOT / "out" / "drawings" / f"{m.name}_iso.svg"), opt=SVG)
             mass = f"{m.mass_kg:.3f}" if m.mass_kg is not None else "weigh"
-            print(f"{m.name:<16} {m.material:<26} {mass:>8}  {', '.join(m.measure) or '-'}")
+            print(f"{m.name:<20} {m.material:<26} {mass:>8}  {', '.join(m.measure) or '-'}")
 
     rows = [r for mod in MODULES for r in mod.checks(p)]
     bad = [r for r in rows if abs(r.delta) > TOL]
-    print(f"\n{'part':<16} {'feature':<34} {'spec':>8} {'model':>9} {'delta':>8}")
+    print(f"\n{'part':<20} {'feature':<34} {'spec':>8} {'model':>9} {'delta':>8}")
     for r in rows:
         flag = "  MEASURE" if r.placeholder else ""
         mark = "  <-- FAIL" if r in bad else ""
-        print(f"{r.part:<16} {r.feature:<34} {r.spec:>8.3f} {r.measured:>9.4f} {r.delta:>+8.4f}{flag}{mark}")
+        print(f"{r.part:<20} {r.feature:<34} {r.spec:>8.3f} {r.measured:>9.4f} {r.delta:>+8.4f}{flag}{mark}")
     print(f"\n{len(rows) - len(bad)}/{len(rows)} features within {TOL} mm")
     return 1 if bad else 0
 
