@@ -27,7 +27,10 @@ def main() -> int:
     for mod in MODULES:
         for m in mod.models(p):
             cq.exporters.export(m.shape, str(ROOT / "out" / "step" / f"{m.name}.step"))
-            cq.exporters.export(m.shape, str(ROOT / "out" / "drawings" / f"{m.name}_iso.svg"), opt=SVG)
+            # OCC picks the view's up-vector itself and draws +Z down for this projectionDir;
+            # spinning the part 180° about the view axis turns the picture upright (a rotation, not a mirror).
+            upright = m.shape.rotate((0, 0, 0), SVG["projectionDir"], 180)
+            cq.exporters.export(upright, str(ROOT / "out" / "drawings" / f"{m.name}_iso.svg"), opt=SVG)
             mass = f"{m.mass_kg:.3f}" if m.mass_kg is not None else "weigh"
             print(f"{m.name:<16} {m.material:<26} {mass:>8}  {', '.join(m.measure) or '-'}")
 

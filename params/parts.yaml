@@ -20,6 +20,7 @@ nema17:                            # motors A and B (owned, 2)
   doc: P1
   face: 42.3                       # square faceplate, chamfered corners
   hole_pitch: 31.0                 # 4 x M3 on this square
+  hole_d: 3.0                      # M3 thread, modelled at its nominal Ø
   hole_depth: 4.5
   boss_d: 22.0                     # pilot boss: centres the motor in its mount
   boss_h: 2.0
@@ -27,7 +28,9 @@ nema17:                            # motors A and B (owned, 2)
   shaft_flat_depth: 0.5            # D-flat
   shaft_len: 24                    # from the face, typ. 20-24
   body_len: 60                     # 34-60 by model -> worst case until measured (Q2)
-  measure: [shaft_flat_depth, shaft_len, body_len]
+  shaft_flat_len: null             # not given: the model runs the flat along the whole exposed shaft
+  corner_chamfer: null             # "corner chamfers", size not given: not modelled
+  measure: [shaft_flat_depth, shaft_len, body_len, shaft_flat_len, corner_chamfer]
 
 nema17_pancake:                    # Z motor (buy 1): same flange as P1
   doc: P2

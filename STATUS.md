@@ -3,7 +3,7 @@
 Session save-file. Re-read at session start; update + commit after each meaningful step.
 
 ## Now
-Phase 1 (environment + exact purchased-part models) — next: step 1.4, NEMA 17 + pancake.
+Phase 1 (environment + exact purchased-part models) — next: step 1.5, MGN12H / MGN7H + rails.
 
 ## Done
 - 2026-12-15 Spec pack v0.1 unzipped and read in full. V0 `tools/check_params.py`: ALL PASS (38/38).
@@ -15,7 +15,7 @@ Phase 1 (environment + exact purchased-part models) — next: step 1.4, NEMA 17 
 - [x] 1.1 env: uv venv (Python 3.12) + CadQuery stack; smoke test cube → STEP/STL → trimesh volume 1000
 - [x] 1.2 `params/parts.yaml` + `cad/params.py`; V0 still 38 PASS
 - [x] 1.3 extrusions 2040 / 2020 (P8)
-- [ ] 1.4 NEMA 17 + pancake (P1, P2)
+- [x] 1.4 NEMA 17 + pancake (P1, P2)
 - [ ] 1.5 MGN12H / MGN7H + rails (P3, P4)
 - [ ] 1.6 GT2 belt, 20T pulley, idlers (P5–P7)
 - [ ] 1.7 T8 screw, nut, coupler (P10, P11)
@@ -25,6 +25,7 @@ Phase 1 (environment + exact purchased-part models) — next: step 1.4, NEMA 17 
 - None for Phase 1. Phase 0 measurements (docs/11 Q1–Q9) are Saud's.
 
 ## Verified facts
+- 2026-12-15: step 1.4 — NEMA 17 + pancake (face z=0, shaft +Z, flat +X). 48 probed features within 0.01 mm (110/110 total). Mutation (hole square +0.1 in X) failed exactly the 8 hole-centre-x rows. Mass unknown (weigh). SVG previews now rotated 180° about the view axis: OCC drew +Z down for every iso direction tried.
 - 2026-12-15: step 1.3 — extrusions modelled from docs/02 P8 + the linked haluminium datasheet (slot opening 6.2, depth 6.1). `cad/export.py`: 62/62 probed features within 0.01 mm (max |delta| 0.0001 = probe resolution); STEP + SVG in out/. Mutation (side slots +0.05) failed exactly the 10 side-slot opening rows. Slot T-cavity/inner hollows not modelled (no source); mass from datasheet kg/m. Vendor conflict logged: datasheet centre hole φ5 vs our Ø4.2 for M5 taps (docs/11 Q15).
 - 2026-12-15: step 1.2 — `params/parts.yaml` holds every docs/02 number (same units); machine.yaml `parts:` removed, check_params reads parts.yaml and derives the 20T pitch Ø = teeth x pitch / pi. V0 output byte-identical before/after (40 lines). `pytest -q`: 8 passed; mutation test (MGN12H W 27 -> 28) caught by 2 tests.
 - Not in docs/02, so `null` until sourced/measured: MGN7 rail end distance, Camera Module 3 hole positions, DRV5055 thickness, Uno hole Ø, endstop (all), endoscope length. Placeholders take the worst-case end of docs/02 ranges.
