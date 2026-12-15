@@ -4,7 +4,7 @@ Live save-file (format: end of docs/12). Resume rule: read `CLAUDE.md`, then thi
 Mode: **autonomous** (Saud, 2026-12-16): execute docs/12 Phase 1 → Phase 8 handover without stopping between tasks.
 
 ## Current phase / task
-Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.1b `scripts/setup.sh`.
+Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.2b skeleton + frozen params.
 
 ## Done (with proof: test names, files)
 - 2026-12-15 Spec pack v0.1 read in full. `tools/check_params.py` (V0): ALL PASS 38/38 (still ALL PASS after every task).
@@ -24,16 +24,16 @@ Phase 1 gap-fill against docs/12 (v0.2 merged 2026-12-16). Next: task 1.1b `scri
 - 2026-12-16 Spec pack v0.2 merged: docs/10, docs/12, PROMPT, README copied; CLAUDE.md = v0.2 rules + parts.yaml lines; machine.yaml version 0.2.0 (its only change).
 
 ## Phase 1 gaps vs docs/12 (do these first)
-- [ ] 1.1b `scripts/setup.sh` (uv venv + pinned install, no sudo)
+- [x] 1.1b `scripts/setup.sh` — proof: fresh `git archive` copy, `setup.sh --clean` → venv in 8 s, V0 ALL PASS, smoke tests 2 passed
 - [ ] 1.2b skeleton: `sim/`, `node/`, `vision/` packages; `cad/params.py` → frozen, loud on missing keys
 - [ ] 1.3 `build_all.py` (check_params → CAD/exports → tests → reports → renders; `--fast`)
 - [ ] 1.4b NEMA 17 parametric body length; models for Uno, TMC2209, optical endstop, DRV5055, endoscope, M3/M5 screws, T-nuts, heat-set inserts
 - [ ] 1.5b `tests/test_parts.py` covers the new models
 
 ## Next 3 tasks
-1. 1.1b `scripts/setup.sh`
-2. 1.2b skeleton + frozen params
-3. 1.3 `build_all.py`
+1. 1.2b skeleton + frozen params
+2. 1.3 `build_all.py`
+3. 1.4b remaining part models
 
 ## Open MEASURE placeholders
 Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the build). Per model (placeholder used, flagged):
