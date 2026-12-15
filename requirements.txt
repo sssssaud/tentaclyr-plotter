@@ -1,0 +1,11 @@
+# TENTACLYR Plotter Mk1 — Python deps (CAD + digital twin).
+# Install (Python 3.12, CadQuery's OCP wheels lag the newest Python):
+#   uv venv --python 3.12 && source .venv/bin/activate && uv pip install -r requirements.txt
+# Blender (renders, Phase 5) is a system app: already installed at /usr/bin/blender.
+
+cadquery==2.8.0      # parametric CAD on the OpenCascade kernel: every part is a Python function
+pyyaml==6.0.5        # reads params/*.yaml, the single source of truth for dimensions
+numpy==2.5.5         # kinematics, belt lengths, geometry maths
+trimesh==5.2.5       # loads exported meshes for collision / clearance checks
+manifold3d==4.0.0    # robust mesh booleans (intersection volumes) behind trimesh
+pytest==9.2.0        # unit + virtual tests (V0–V8)

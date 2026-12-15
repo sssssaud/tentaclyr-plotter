@@ -3,7 +3,7 @@
 Session save-file. Re-read at session start; update + commit after each meaningful step.
 
 ## Now
-Phase 1 (environment + exact purchased-part models) — step 1.0, repo setup.
+Phase 1 (environment + exact purchased-part models) — next: step 1.2, `params/parts.yaml` + `cad/params.py`.
 
 ## Done
 - 2026-12-15 Spec pack v0.1 unzipped and read in full. V0 `tools/check_params.py`: ALL PASS (38/38).
@@ -11,8 +11,8 @@ Phase 1 (environment + exact purchased-part models) — step 1.0, repo setup.
 - 2026-12-15 Decisions (Saud): purchased-part data goes in `params/parts.yaml` (option A); project lives at `~/Desktop/Projects/tentaclyr-plotter`; public repo `sssssaud/tentaclyr-plotter`.
 
 ## Phase 1 steps
-- [ ] 1.0 repo: .gitignore, STATUS.md, docs/11 Q10–Q14, git init, first commit, GitHub push
-- [ ] 1.1 env: uv venv (Python 3.12) + CadQuery stack; smoke test cube → STEP/STL → trimesh volume 1000
+- [x] 1.0 repo: .gitignore, STATUS.md, docs/11 Q10–Q14, git init, first commit, GitHub push
+- [x] 1.1 env: uv venv (Python 3.12) + CadQuery stack; smoke test cube → STEP/STL → trimesh volume 1000
 - [ ] 1.2 `params/parts.yaml` + `cad/params.py`; V0 still 38 PASS
 - [ ] 1.3 extrusions 2040 / 2020 (P8)
 - [ ] 1.4 NEMA 17 + pancake (P1, P2)
@@ -25,4 +25,6 @@ Phase 1 (environment + exact purchased-part models) — step 1.0, repo setup.
 - None for Phase 1. Phase 0 measurements (docs/11 Q1–Q9) are Saud's.
 
 ## Verified facts
+- 2026-12-15: repo public at github.com/sssssaud/tentaclyr-plotter, first commit `288b2b3`.
+- 2026-12-15: .venv = CPython 3.12.13, cadquery 2.8.0 (OCP 7.9.3.1.1), manifold3d 4.0.0, trimesh 5.2.5, numpy 2.5.5. `pytest -q`: 2 passed (cube STEP/STL round trip = 1000 mm³ exact, manifold intersection = 500 mm³). V0 ALL PASS in the venv.
 - 2026-12-15: check_params 38/38 PASS on the unmodified spec pack.
