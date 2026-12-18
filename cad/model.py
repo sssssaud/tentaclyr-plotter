@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 
 import cadquery as cq
+from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 
 PROBE_RESOLUTION = 1e-4   # mm, bisection stop
 
@@ -15,6 +16,8 @@ class Model:
     mass_kg: float | None                       # bought parts: datasheet value; None = unknown, weigh it
     measure: list[str] = field(default_factory=list)
     refs: dict[str, tuple[float, float, float]] = field(default_factory=dict)   # named points for placement
+    colour: str = ""                            # look key in machine.yaml `look` (render colour)
+    print_up: tuple[float, float, float] | None = None   # printed parts: local direction that faces up on the bed
 
 
 @dataclass
@@ -56,3 +59,17 @@ def hole_xyd(shape: cq.Workplane, x: float, y: float, z: float, reach: float) ->
     yp = boundary(shape, (x, y, z), (x, y + reach, z))
     ym = boundary(shape, (x, y, z), (x, y - reach, z))
     return x + (xp - xm) / 2, y + (yp - ym) / 2, xp + xm
+
+
+def gap(a: cq.Shape, b: cq.Shape) -> float:
+    """Smallest distance between two solids (0 when they touch or overlap)."""
+    d = BRepExtrema_DistShapeShape(a.wrapped, b.wrapped)
+    d.Perform()
+    if not d.IsDone():
+        raise RuntimeError("distance computation failed")
+    return d.Value()
+
+
+def overlap(a: cq.Shape, b: cq.Shape) -> float:
+    """Volume two solids share, mm³. Touching faces share 0."""
+    return a.intersect(b).Volume()

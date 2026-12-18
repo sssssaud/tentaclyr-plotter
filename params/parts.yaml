@@ -283,6 +283,7 @@ insert_m3:                         # heat-set insert, M3
 corner_bracket:                    # cast 2040 L bracket, modelled as its triangular envelope
   doc: P22
   size: [38, 38, 18]               # leg, leg, depth: Ampere / Flux Electronix listing "38 x 38 x 18"
+  mass_kg: 0.020                   # same listing: 20 g
   measure: [size]
 
 foot:                              # rubber foot

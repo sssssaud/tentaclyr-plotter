@@ -46,7 +46,8 @@ frame:
   ring_profile: "2040, 6 mm slot, standing on edge (40 tall, 20 wide)"   # anchor
   ring_outer: {x0: -75, x1: 535, y0: -60, y1: 540}                         # start
   ring_wall: 20
-  ring_height: 40                   # ring occupies z 0..40
+  ring_height: 40                   # ring occupies z 0..40 (CAD z 0 = base-panel top; bed surface = +steel +vinyl)
+  foot_inset: 30                    # rubber foot centres from the panel corners (start)
   side_beam_length: 600             # = ring_outer y1 - y0
   front_rear_beam_length: 570       # fits between the side beams
 
@@ -133,3 +134,12 @@ printing:
   max_part_xyz: [220, 220, 250]   # MEASURE: ask the print service (Q3)
   default_material: PETG
   visible_covers_material: "ASA or PETG, matte black"
+
+look:                             # docs/07 §6: one theme dict, renders try the 3 accents side by side (start)
+  extrusion: "#17181A"            # black anodised
+  printed: "#121314"              # matte black PETG/ASA
+  steel: "#8C9096"
+  rail: "#A7ABB0"
+  bed: "#0D0D0E"                  # matte black vinyl
+  accents: {signal: "#E2572B", brass: "#C29B3A", moss: "#4F7A3A"}
+  accent: signal                  # Phase 4 picks from the renders
