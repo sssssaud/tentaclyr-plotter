@@ -69,6 +69,9 @@ Source: [MGN7H data sheet](https://www.lily-bearing.com/products/mgn7h1r70z0c/) 
 | Pitch | 2.0 |
 | Width | 6.0 |
 | Total thickness | ~1.38 (**MEASURE**) |
+| Tooth height | 0.75 |
+| PLD (pitch line differential) | 0.254 |
+Profile values (2GT): tooth 0.75, backing 0.63, PLD 0.254, so the pitch line is 0.376 from the belt's back (lithuanianbots.com/gt2belt, TurtleCrawler Fusion belt generator, Handsontec GT2 datasheet). A smooth idler touched on the back carries the pitch line at contact_od/2 + 0.376.
 Both belts must be the same make, cut from the same roll.
 
 ## P6. GT2 20T drive pulley, 5 mm bore (BUY 2)
@@ -178,10 +181,12 @@ Rigid tip length: no listing gives it (only cable length) → 40 placeholder, un
 ## P22. Misc (BUY)
 Cable chains 10 × 10 (~1.5 m), 4-core shielded cable (Hall sensor), motor extension cables, 24 V COB LED strip 5000 K CRI > 90 (1 m) + aluminium diffuser channel, logic-level MOSFET module, M3/M5 T-nuts for 6 mm slot (×60), M3 heat-set inserts (×60), M3 screws 6/8/10/12/16/20, M5 screws 8/10/12, 2040 corner brackets ×8, 2020 brackets ×4, rubber feet ×4, flexible magnet strips (paper hold-down).
 Modelled fasteners: socket heads per ISO 4762 (M3 head Ø5.5 × 3.0, M5 head Ø8.5 × 5.0); clearance holes Ø3.4 / Ø5.5 and the M3 heat-set insert hole Ø4.0–4.2 × 5.7 per docs/07. T-nut placeholder: hammer-head 10 × 9 × 4.5 with a 6 × 1.5 tongue (common listing), **MEASURE**.
+Nuts per ISO 4032: M3 5.5 AF × 2.4, M5 8 AF × 4.7. Idler axle bolts: M5 ISO 4762 in 25 / 30 / 35 / 40 (length chosen in CAD, asserted). 2040 corner bracket placeholder: cast L 38 × 38 × 18 (Ampere / Flux Electronix listing), **MEASURE**. Rubber feet: no size given → Ø20 × 8 unsourced placeholder (docs/11 Q17).
 
 ## P23. Bed
 6 mm aluminium composite panel (or 6 mm acrylic), 610 × 600 base. Inside the ring opening, a 0.5–0.8 mm galvanised steel sheet (for magnets) topped with matte black vinyl.
 Flatness goal ≤ 0.3 mm. The adaptive height map corrects the rest.
+CAD placeholders: steel 0.8 (thick end of 0.5–0.8), vinyl 0.1 (unsourced, docs/11 Q17).
 
 ---
 

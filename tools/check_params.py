@@ -89,6 +89,11 @@ clr_l = (0 + th["fixed_body"]["x"][0]) - (left_c + jw)
 clr_r = (right_c - jw) - (t["x"] + th["fixed_body"]["x"][1])
 mn = M["clearances"]["min_moving"]
 check("Toolhead vs X-joints", min(clr_l, clr_r) >= mn, f"left {clr_l:.1f}, right {clr_r:.1f} (min {mn})")
+# joint idlers sit at x_i - Dp/2 (docs/03 §5); their flanges reach inboard of the joint body
+dp = mo["pulley_teeth"] * mo["belt_pitch"] / math.pi
+idl_in = f["belt_x_inner"] - dp / 2 - P["gt2_idler_toothed"]["flange_od"] / 2
+check("Toolhead vs joint idlers", idl_in - (t["x"] + th["fixed_body"]["x"][1]) >= mn,
+      f"gap {idl_in - (t['x'] + th['fixed_body']['x'][1]):.2f} (idler flange at x {idl_in:.2f})")
 
 # 8. Low moving toolhead parts clear the ring's inner faces -------------------
 ix0, ix1 = ro["x0"] + lw, ro["x1"] - lw
@@ -131,6 +136,10 @@ rear_gap = f["motor_pulley_y"] - r_idl - (t["y"] + off + jd)
 front_gap = (0 + off - jd) - (f["front_idler_y"] + r_idl)
 check("Rear pulleys vs gantry", rear_gap >= mn, f"gap {rear_gap:.1f}")
 check("Front idlers vs gantry", front_gap >= mn, f"gap {front_gap:.1f}")
+rear_idl_gap = f["rear_idler_y"] - r_idl - (t["y"] + off + jd)
+check("Rear idlers vs gantry", rear_idl_gap >= mn, f"gap {rear_idl_gap:.1f}")
+plate_gap = f["motor_pulley_y"] - P["nema17"]["face"] / 2 - (f["rear_idler_y"] + r_idl)
+check("Motor plate vs rear idler", plate_gap >= M["clearances"]["min_belt"], f"gap {plate_gap:.2f}")
 check("Motor pulleys inside footprint", f["motor_pulley_y"] + 21 <= ro["y1"],
       f"motor body back edge {f['motor_pulley_y'] + 21}, ring back {ro['y1']}")
 

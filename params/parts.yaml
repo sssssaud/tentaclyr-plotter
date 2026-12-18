@@ -96,6 +96,8 @@ mgn7_rail:
 gt2_belt:                          # 6 mm, genuine Gates 2GT or LDO (pitch/width: machine.yaml)
   doc: P5
   thickness: 1.38
+  tooth_h: 0.75                    # 2GT profile; pitch line sits PLD above the tooth root
+  pld: 0.254                       #   -> back of belt to pitch line = 1.38 - 0.75 - 0.254 = 0.376
   measure: [thickness]
 
 gt2_pulley_20t:                    # drive pulley, 5 mm bore (buy 2); pitch Ø = teeth x pitch / pi
@@ -276,3 +278,37 @@ insert_m3:                         # heat-set insert, M3
   length: 5.7
   od: 4.2                          # insert body Ø not given: modelled as its hole
   measure: [od]
+
+# ---- P22 / P23 frame extras ----
+corner_bracket:                    # cast 2040 L bracket, modelled as its triangular envelope
+  doc: P22
+  size: [38, 38, 18]               # leg, leg, depth: Ampere / Flux Electronix listing "38 x 38 x 18"
+  measure: [size]
+
+foot:                              # rubber foot
+  doc: P22
+  d: 20                            # UNSOURCED placeholder (Q17)
+  h: 8
+  measure: [d, h]
+
+bed:
+  doc: P23
+  panel: [610, 600]
+  panel_t: 6
+  steel_t: 0.8                     # 0.5-0.8: thick end (bed sits highest -> least clearance)
+  vinyl_t: 0.1                     # UNSOURCED placeholder (Q17)
+  measure: [steel_t, vinyl_t]
+
+nut_m3:                            # ISO 4032
+  doc: P22
+  af: 5.5
+  m: 2.4
+
+nut_m5:
+  doc: P22
+  af: 8
+  m: 4.7
+
+axle_m5:                           # idler axles: M5 socket bolts, ISO 4762 lengths (docs/02 P5-P7 note)
+  doc: P22
+  lengths: [25, 30, 35, 40]

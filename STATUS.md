@@ -4,7 +4,7 @@ Live save-file (format: end of docs/12). Resume rule: read `CLAUDE.md`, then thi
 Mode: **autonomous** (Saud, 2026-12-16): execute docs/12 Phase 1 → Phase 8 handover without stopping between tasks.
 
 ## Current phase / task
-Phase 2 — Frame and motion. Next: task 2.1 ring (4 × 2040 + corner brackets, base panel, steel sheet + vinyl, feet).
+Phase 2 — Frame and motion. Phase 2 start values set (2.0, below). Next: task 2.1 ring (4 × 2040 + corner brackets, base panel, steel sheet + vinyl, feet).
 
 ## Done (with proof: test names, files)
 - 2026-12-15 Spec pack v0.1 read in full. `tools/check_params.py` (V0): ALL PASS 38/38 (still ALL PASS after every task).
@@ -22,6 +22,8 @@ Phase 2 — Frame and motion. Next: task 2.1 ring (4 × 2040 + corner brackets, 
 - 2026-12-15 1.5 Proof: `tests/test_parts.py` — every model `isValid()`, every probed feature within 0.01 mm. Features are measured off the solid (`cad/model.py: boundary()` bisection on `isInside`, 1e-4 mm), not read back from params. `python3 cad/export.py` → **253/253 features within 0.01 mm**, STEP + iso SVG per model in `out/`. pytest: 282 passed. One deliberate mutation per module failed exactly the predicted rows (W 27→28; side slots +0.05; hole square +0.1; thread depth +0.05; groove +0.05; nut PCD ×1.01; Pi fillet +0.1), each restored byte-for-byte.
 - 2026-12-15 STEP header timestamp pinned in `cad/export.py`: two exports are byte-identical (clean git diffs).
 - 2026-12-16 Spec pack v0.2 merged: docs/10, docs/12, PROMPT, README copied; CLAUDE.md = v0.2 rules + parts.yaml lines; machine.yaml version 0.2.0 (its only change).
+
+- **2.0 Phase 2 start values** — `belt_x_inner` 516, `joint_idler_dy` −17.5, `joint_half_depth_y` 27, `rear_idler_y` 454, `motor_pulley_y` 487; GT2 tooth 0.75 / PLD 0.254. Proof: `tools/check_params.py` ALL PASS incl. new checks "Toolhead vs joint idlers" (5.63), "Rear idlers vs gantry" (5.0), "Motor plate vs rear idler" (2.85); 391 tests pass.
 
 ## Phase 1 gaps vs docs/12 (do these first)
 - [x] 1.1b `scripts/setup.sh` — proof: fresh `git archive` copy, `setup.sh --clean` → venv in 8 s, V0 ALL PASS, smoke tests 2 passed
@@ -67,3 +69,7 @@ Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the
 - Extrusion slot: opening 6.2 and depth 6.1 are exact (datasheet); the inner T-cavity has no source, so it isn't modelled (lip_t MEASURE). T-nuts and screw tips are checked against the slot depth instead.
 - Sensors split into `cad/parts/sensors.py` (magnet moved there): one module per family.
 - STEP header timestamp pinned to 1970-01-01: unchanged geometry → byte-identical files.
+- Q12 resolved: x_i = 516 = the smallest value whose joint idler flanges clear the toolhead at x 460 by 5 (460 + 35 + 5 + 9 + 6.37 = 515.4). Motors then sit at x ≈ 522.5 and overhang the 610 ring by ≈ 8.6 mm per side (≈ 627 wide with motors). docs/01 R2's 610 × 600 is the frame ring; the motors are outside it, like the electronics bay. Not a contradiction, logged here.
+- Joint idler axle 17.5 mm in front of the Y-carriage centre (not over the X beam): the M5 axle nut sits in a printed pocket below the idlers, and over the beam there is no room for it (beam top z 79, idler B bottom z 85.5). Keeps the rear half of the beam top free for the X cable chain (docs/03 §8). Joint grows to ±27 in Y, so the rear idlers move to y 454 and the motors to y 487 (motor B's plate must clear the rear-left idler, which sits on its belt plane).
+- Smooth idlers ride the belt's back: pitch radius = contact_od/2 + 0.376 (2GT profile), not Dp/2. belts.py uses each idler's real pitch radius so every Y-run stays parallel to its rail.
+- CAD z = 0 is the base-panel top = ring bottom, so every frame height in machine.yaml holds as written. The bed surface (vinyl top) is then at CAD z 0.9 (steel 0.8 + vinyl 0.1). Machine Z = 0 is found by probing anyway (docs/03 §1), so the offset only shifts the pen's CAD height.

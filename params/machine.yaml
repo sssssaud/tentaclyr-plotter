@@ -71,10 +71,17 @@ frame:
 
   pen_offset_from_beam_center_y: -53    # pen axis is 53 mm in front of X-beam centre (start)
   joint_half_width_x: 22                # X-joint envelope half width around the Y-rail centre (start)
-  joint_half_depth_y: 25                # X-joint envelope half depth around the Y-carriage centre (start)
+  joint_half_depth_y: 27                # X-joint envelope half depth around the Y-carriage centre (start; was 25:
+                                        #   the joint idler flanges reach cy + joint_idler_dy - flange r 9 = cy - 26.5)
+  joint_idler_dy: -17.5                 # joint idler axle y relative to the Y-carriage centre (start): in front of the
+                                        #   X beam, so the axle nut pocket (corner r 4.73) keeps a 2.4 wall to the beam face
   belt_planes_z: {B: 90, A: 100}        # belt centre-line heights (start)
   belt_width: 6
-  motor_pulley_y: 480                   # rear motor shaft centres (start)
+  motor_pulley_y: 487                   # rear motor shaft centres (start; was 480: motor B's plate must clear the
+                                        #   rear-left idler: rear_idler_y + flange r 9 + 2 + face/2 21.15 = 486.2)
+  belt_x_inner: 516                     # x_i, right side's inner belt line (start, docs/03 §5, Q12). Joint idlers must clear
+                                        #   the toolhead at x 460: 460 + 35 + 5 + flange r 9 + Dp/2 6.37 = 515.4. Left = mirror about x 230
+  rear_idler_y: 454                     # rear idler centres (start): gantry rear at max Y 413 + 27 = 440, + 5 + flange r 9
   front_idler_y: 0                      # front idler centres (start)
 
 # Purchased-part dimensions (MGN12H, idlers, extrusion I, ...) live in params/parts.yaml.
@@ -95,6 +102,7 @@ toolhead:
   contact_threshold_gf: 5
   write_force_gf: [30, 150]
   pen_diameter_range: [7, 16]
+  belt_clamp_dx: 25               # belt clamps sit at pen x ± 25 (start; Phase 3 places the clamps)
 
 y_moving_mass_g:                  # for torque check (start)
   x_beam: 300
