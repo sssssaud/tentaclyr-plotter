@@ -4,7 +4,7 @@ Live save-file (format: end of docs/12). Resume rule: read `CLAUDE.md`, then thi
 Mode: **autonomous** (Saud, 2026-12-16): execute docs/12 Phase 1 → Phase 8 handover without stopping between tasks.
 
 ## Current phase / task
-Phase 2 — Frame and motion. 2.0 + 2.1 done. Next: task 2.2 Y rails, X beam + X rail, Y/X carriages at any pose.
+Phase 2 — Frame and motion. 2.0–2.2 done. Next: task 2.5 `cad/belts.py`.
 
 ## Done (with proof: test names, files)
 - 2026-12-15 Spec pack v0.1 read in full. `tools/check_params.py` (V0): ALL PASS 38/38 (still ALL PASS after every task).
@@ -25,6 +25,7 @@ Phase 2 — Frame and motion. 2.0 + 2.1 done. Next: task 2.2 Y rails, X beam + X
 
 - **2.0 Phase 2 start values** — `belt_x_inner` 516, `joint_idler_dy` −17.5, `joint_half_depth_y` 27, `rear_idler_y` 454, `motor_pulley_y` 487; GT2 tooth 0.75 / PLD 0.254. Proof: `tools/check_params.py` ALL PASS incl. new checks "Toolhead vs joint idlers" (5.63), "Rear idlers vs gantry" (5.0), "Motor plate vs rear idler" (2.85); 391 tests pass.
 - **2.1 Frame ring** — `cad/assembly.py` (`Placed`, `at()`, `frame()`, `build()`), `cad/parts/frame_parts.py` (base panel, steel + vinyl cut to the ring opening, rubber feet, 2040 corner bracket envelope), `cad/model.py` `gap()`/`overlap()`; `out/step/assembly.step` + `assembly_iso/top.svg`. Proof: `tests/test_frame.py` 7 tests (footprint 610 × 600 × 40, diagonals ≤ 0.3, butt joints touch with 0 overlap, sheets fill the opening exactly, bed surface z 0.9, feet carry the panel, every bracket bridges one side + one cross beam, no frame part overlaps another); 353/353 features; mutation front beam +0.5 → sheet-fit + no-overlap tests fail (restored, `cmp` OK). 418 tests.
+- **2.2 Rails, beam, carriages** — `cad/assembly.py` `gantry(p, x, y)`, `carriage_y()`. Proof: `tests/test_gantry.py` 31 tests at 5 poses (corners pen-up, centre pen-down): docs/03 height stack (carriage top 53, beam 59–79, X rail 63–75, X block 55.5–82.5), carriages follow the pen (cy = y + 53, range 53…413), blocks stay on their rails, beam ends land on the Y carriages, seated parts touch with 0 overlap, X block clears the beam face by H1 = 3, no moving part overlaps a fixed one. Mutation pen-offset sign → 10 fail (restored).
 
 ## Phase 1 gaps vs docs/12 (do these first)
 - [x] 1.1b `scripts/setup.sh` — proof: fresh `git archive` copy, `setup.sh --clean` → venv in 8 s, V0 ALL PASS, smoke tests 2 passed
@@ -35,9 +36,9 @@ Phase 2 — Frame and motion. 2.0 + 2.1 done. Next: task 2.2 Y rails, X beam + X
 - **Phase 1 DONE vs docs/12 (2026-12-16).**
 
 ## Next 3 tasks
-1. 2.2 Y rails, X beam + rail, carriages at any (x, y)
-2. 2.5 `cad/belts.py` (pulley centres, belt paths) — before 2.3, because joints and idler blocks are placed from it
-3. 2.3 X-joints with stacked idlers
+1. 2.5 `cad/belts.py` (pulley centres, belt paths) — before 2.3, because joints and idler blocks are placed from it
+2. 2.3 X-joints with stacked idlers
+3. 2.4 rear corner blocks (motor mount + rear idler), front idler tensioners, motor covers
 
 ## Open MEASURE placeholders
 Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the build). Per model (placeholder used, flagged):
@@ -75,3 +76,4 @@ Questions for Saud: docs/11 Q1–Q16 (Q10–Q16 are spec flags raised during the
 - Smooth idlers ride the belt's back: pitch radius = contact_od/2 + 0.376 (2GT profile), not Dp/2. belts.py uses each idler's real pitch radius so every Y-run stays parallel to its rail.
 - CAD z = 0 is the base-panel top = ring bottom, so every frame height in machine.yaml holds as written. The bed surface (vinyl top) is then at CAD z 0.9 (steel 0.8 + vinyl 0.1). Machine Z = 0 is found by probing anyway (docs/03 §1), so the offset only shifts the pen's CAD height.
 - Task order 2.1 → 2.2 → 2.5 → 2.3 → 2.4 → 2.6 → 2.7: the joints and idler blocks are positioned from belts.py, so it comes first.
+- Pen axis on the X carriage's centre line in X (not in the spec; the belt clamps at pen x ± 25 are symmetric about it). Phase 3 may offset it; the toolhead then carries the offset.

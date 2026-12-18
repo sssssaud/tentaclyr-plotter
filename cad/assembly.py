@@ -7,7 +7,8 @@ from dataclasses import dataclass
 import cadquery as cq
 
 from cad.model import Model
-from cad.parts import extrusion, frame_parts
+from cad.params import part
+from cad.parts import extrusion, frame_parts, rails
 
 
 @dataclass
@@ -65,6 +66,36 @@ def frame(p) -> list[Placed]:
     return out
 
 
+def carriage_y(p, y: float) -> float:
+    """Y-carriage (and X-beam) centre for pen y: the pen sits pen_offset in front of the beam centre (docs/03 §4)."""
+    return y - p["machine"]["frame"]["pen_offset_from_beam_center_y"]
+
+
+def gantry(p, x: float, y: float) -> list[Placed]:
+    """Task 2.2: Y rails on the side beams, Y carriages, X beam on the joint plates, X rail on its front face,
+    X carriage. The pen axis sits on the X carriage's centre line (x) and pen_offset in front of the beam (y)."""
+    f = p["machine"]["frame"]
+    yr, xb, xr = f["y_rails"], f["x_beam"], f["x_rail"]
+    beam_w = part(p, "ext2020")["section"][0]
+    cy = carriage_y(p, y)
+    beam_zc = xb["z0"] + beam_w / 2
+    y_rail = rails.make_rail(p, "mgn12_rail", yr["length"])
+    x_rail = rails.make_rail(p, "mgn12_rail", xr["length"])
+    block = rails.make_block(p, "mgn12h")
+    beam = extrusion.make_extrusion(p, "ext2020", xb["length"])
+    face_y = cy - beam_w / 2                          # X beam front face; rail bottom on it, rail top facing -Y
+    out = []
+    for side, xc in zip(("left", "right"), yr["x_center"]):
+        out.append(Placed(f"y_rail_{side}", y_rail, at((xc, yr["y0"], yr["mount_z"]), (0, 1, 0))))
+        out.append(Placed(f"y_carriage_{side}", block, at((xc, cy, yr["mount_z"]), (0, 1, 0)), "y"))
+    out += [
+        Placed("x_beam", beam, at((xb["x0"], cy, beam_zc), (0, 1, 0), (1, 0, 0)), "y"),
+        Placed("x_rail", x_rail, at((xr["x0"], face_y, beam_zc), (1, 0, 0), (0, -1, 0)), "y"),
+        Placed("x_carriage", block, at((x, face_y, beam_zc), (1, 0, 0), (0, -1, 0)), "xy"),
+    ]
+    return out
+
+
 def build(p, x: float, y: float, z: float) -> list[Placed]:
     """The machine with the pen at (x, y, z). Phase 2 grows this task by task."""
-    return frame(p)
+    return frame(p) + gantry(p, x, y)

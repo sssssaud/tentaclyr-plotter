@@ -42,6 +42,7 @@ def make_rail(p, name: str, length: float) -> Model:
         mass_kg=per_m * length / 1000 if per_m else None,
         measure=r.measure,
         refs={"bottom_start": (0, 0, 0), "top_start": (0, 0, r["HR"])},
+        colour="rail",
     )
 
 
@@ -63,6 +64,7 @@ def make_block(p, name: str) -> Model:
         mass_kg=b["mass_kg"],
         measure=b.measure,
         refs={"top_center": (0, 0, H)},
+        colour="rail",
     )
 
 

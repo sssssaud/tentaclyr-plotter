@@ -40,6 +40,7 @@ def make_extrusion(p, name: str, length: float) -> Model:
         mass_kg=e["mass_kg_per_m"] * length / 1000,
         measure=e.measure,
         refs={"end0_center": (0, 0, 0), "end1_center": (0, 0, length)},
+        colour="extrusion",
     )
 
 
